@@ -1,0 +1,62 @@
+{
+  "examples": [
+    {
+      "id": "published-figure6-01",
+      "label": "Kern 01",
+      "src": "examples/figure6_example_01.png",
+      "split": "illustration",
+      "source_url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1331391/full",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "caption": "Qiang Lai va hammualliflar (2024), 6-rasm, 1-qator / 1-ustun. Asl maqola panelidan qirqib olingan. O‘qitish to‘plamiga kirishi aniqlanmagan; mustaqil test namunasi emas.",
+      "source_sha256": "95a5cd42fe398ea64e7742e221a3d3a144e0a1912a7a0c234323043bec85fbc7"
+    },
+    {
+      "id": "published-figure6-02",
+      "label": "Kern 02",
+      "src": "examples/figure6_example_02.png",
+      "split": "illustration",
+      "source_url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1331391/full",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "caption": "Qiang Lai va hammualliflar (2024), 6-rasm, 1-qator / 3-ustun. Asl maqola panelidan qirqib olingan. O‘qitish to‘plamiga kirishi aniqlanmagan; mustaqil test namunasi emas.",
+      "source_sha256": "778ae631c1966b3d6c1c2fcb5de6f9ae18a928763e067c7a8abc5f9d979265e5"
+    },
+    {
+      "id": "published-figure6-03",
+      "label": "Kern 03",
+      "src": "examples/figure6_example_03.png",
+      "split": "illustration",
+      "source_url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1331391/full",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "caption": "Qiang Lai va hammualliflar (2024), 6-rasm, 1-qator / 5-ustun. Asl maqola panelidan qirqib olingan. O‘qitish to‘plamiga kirishi aniqlanmagan; mustaqil test namunasi emas.",
+      "source_sha256": "bd7128864f2f829b6cc61cdfa054816ff8febb27ff47e209ec515d8709d73a94"
+    },
+    {
+      "id": "published-figure6-04",
+      "label": "Kern 04",
+      "src": "examples/figure6_example_04.png",
+      "split": "illustration",
+      "source_url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1331391/full",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "caption": "Qiang Lai va hammualliflar (2024), 6-rasm, 2-qator / 2-ustun. Asl maqola panelidan qirqib olingan. O‘qitish to‘plamiga kirishi aniqlanmagan; mustaqil test namunasi emas.",
+      "source_sha256": "d081a5d6dfeccf8e42b7f4b24fab21be3b0288cef8767c20bf827a9b5487c460"
+    },
+    {
+      "id": "published-figure6-05",
+      "label": "Kern 05",
+      "src": "examples/figure6_example_05.png",
+      "split": "illustration",
+      "source_url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1331391/full",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "caption": "Qiang Lai va hammualliflar (2024), 6-rasm, 3-qator / 1-ustun. Asl maqola panelidan qirqib olingan. O‘qitish to‘plamiga kirishi aniqlanmagan; mustaqil test namunasi emas.",
+      "source_sha256": "d8d71e6a8ba39a6b8f359127ba121edc625cdf80d73e45e8ffa160c3c2ebdfa6"
+    }
+  ],
+  "note": "5 maqola tasviri · CC BY 4.0",
+  "attribution": "Qiang Lai et al. (2024), Frontiers in Earth Science, doi:10.3389/feart.2023.1331391, Figures 6 and 7, CC BY 4.0. Individual panels cropped; authors do not endorse this demo.",
+  "validation_note": "Bular maqolada e’lon qilingan illyustratsiyalardir; modelni mustaqil baholash yoki 5 ta ajratilgan yangi namuna sifatida ishlatilmaydi. Rasm 7 dagi maskalar nashr ko‘rinishidagi ko‘rsatmalar bo‘lib, metrikalar hisoblash uchun asl piksel belgilari o‘rnini bosmaydi."
+}

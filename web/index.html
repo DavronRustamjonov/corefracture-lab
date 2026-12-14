@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1017" />
+    <meta
+      name="description"
+      content="Kern tasvirlaridagi yoriqlarni ikki neyron tarmoq bilan segmentatsiya qilish. Tasvir yuklang, binar niqob oling va haqiqiy tajriba natijalarini solishtiring."
+    />
+    <title>CoreFracture Lab — Kern yoriqlari segmentatsiyasi</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Tahlil maydoniga o‘tish</a>
+    <svg
+      class="icon-definitions"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5" />
+      </symbol>
+      <symbol id="i-image" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <circle cx="8" cy="8" r="1.5" />
+        <path d="m3 17 5-5 4 4 3-3 6 6" />
+      </symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24">
+        <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 12h10m-5-5v10" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m9 5 7 7-7 7" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M14 3h7v7m-9 2 9-9M10 3H3v18h18v-7" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v6m0-10v1" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m7 6-6 6 6 6m10-12 6 6-6 6m-3-15-4 18" />
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24">
+        <path
+          d="M8 3H3v5m0-5 6 6m7-6h5v5m0-5-6 6M3 16v5h5m-5 0 6-6m12 1v5h-5m5 0-6-6"
+        />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="CoreFracture Lab bosh sahifasi">
+        <svg
+          class="brand-mark"
+          viewBox="0 0 40 40"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect
+            x="2"
+            y="2"
+            width="36"
+            height="36"
+            rx="11"
+            stroke="currentColor"
+            stroke-opacity=".3"
+          />
+          <path
+            d="m23 6-8 12 8 5-8 11"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="m9 10 5-2m13 24 5-2"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span>CoreFracture<span class="brand-lab"> Lab</span></span>
+      </a>
+      <nav aria-label="Asosiy menyu">
+        <a class="nav-link active" href="#workspace">Tahlil</a>
+        <a class="nav-link" href="#results">Natijalar</a>
+        <a class="nav-link" href="#method">Metodologiya</a>
+      </nav>
+      <span class="header-tag"
+        ><span class="tiny-dot"></span> Tadqiqot prototipi</span
+      >
+    </header>
+
+    <main>
+      <section class="hero page-shell" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span> KOMPYUTER KO‘RISHI · 11-VARIANT
+          </div>
+          <h1 id="hero-heading">
+            Kern yoriqlarini<br /><span>pikselma-piksel ajrating.</span>
+          </h1>
+          <p class="hero-description">
+            Tasvirni yuklang. Ikki neyron tarmoq bilan yoriqlarni ajrating,
+            natijalarni solishtiring va binar niqobni yuklab oling.
+          </p>
+          <div class="hero-meta">
+            <span
+              ><svg class="icon"><use href="#i-lock" /></svg> Tasvir
+              qurilmangizda qayta ishlanadi</span
+            ><span class="meta-divider"></span><span>Ochiq metodologiya</span>
+          </div>
+        </div>
+        <div class="hero-note">
+          <div class="note-kicker">TASVIRDAN NATIJAGACHA</div>
+          <div class="pipeline-step">
+            <span class="step-number">01</span><span>Kern tasviri</span
+            ><svg class="icon"><use href="#i-image" /></svg>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-number">02</span><span>Neyron tarmoq</span
+            ><svg class="icon"><use href="#i-layers" /></svg>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-number">03</span><span>Binar yoriq niqobi</span
+            ><svg class="icon"><use href="#i-scan" /></svg>
+          </div>
+          <div class="note-foot">Oq piksel — yoriq. Qora piksel — fon.</div>
+        </div>
+      </section>
+
+      <section
+        class="workspace-section page-shell"
+        id="workspace"
+        aria-labelledby="workspace-heading"
+      >
+        <div class="section-heading work-heading">
+          <div class="section-title-line">
+            <span class="section-index">01 /</span>
+            <h2 id="workspace-heading">Tahlil maydoni</h2>
+          </div>
+          <div class="runtime-pill" id="runtime-pill">
+            <span class="status-dot"></span
+            ><span id="runtime-text">Tasvir tanlang</span>
+          </div>
+        </div>
+
+        <div class="workbench">
+          <aside
+            class="controls-panel"
+            aria-label="Tasvir va model sozlamalari"
+          >
+            <div class="control-block">
+              <div class="control-heading">
+                <span class="control-number">1</span>
+                <h3>Tasvir kiriting</h3>
+              </div>
+              <div class="drop-zone" id="drop-zone">
+                <div class="upload-icon">
+                  <svg class="icon"><use href="#i-upload" /></svg>
+                </div>
+                <strong>Tasvirni shu yerga tashlang</strong>
+                <span>yoki qurilmangizdan tanlang</span>
+                <button
+                  type="button"
+                  class="button button-secondary upload-button"
+                  id="upload-button"
+                >
+                  Tasvir tanlash<svg class="icon"><use href="#i-image" /></svg>
+                </button>
+                <small>JPG, PNG, WEBP · 25 MB gacha</small>
+                <input
+                  id="file-input"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  hidden
+                />
+              </div>
+              <div class="file-chip" id="file-chip" hidden>
+                <svg class="icon"><use href="#i-image" /></svg>
+                <div>
+                  <strong id="file-name">—</strong
+                  ><span id="file-dimensions">—</span>
+                </div>
+                <button
+                  type="button"
+                  class="icon-button"
+                  id="clear-image"
+                  aria-label="Tasvirni olib tashlash"
+                >
+                  <svg class="icon"><use href="#i-close" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block model-block">
+              <div class="control-heading">
+                <span class="control-number">2</span>
+                <h3>Model tanlang</h3>
+              </div>
+              <div
+                class="model-options"
+                role="radiogroup"
+                aria-label="Segmentatsiya modeli"
+                id="model-options"
+              ></div>
+              <p class="control-hint" id="model-hint">
+                O‘qitilgan model birinchi tahlilda yuklanadi.
+              </p>
+            </div>
+
+            <div class="control-block threshold-block">
+              <div class="range-label">
+                <label for="threshold">Ehtimol chegarasi</label
+                ><output for="threshold" id="threshold-output">0.50</output>
+              </div>
+              <input
+                type="range"
+                id="threshold"
+                min="0.05"
+                max="0.95"
+                step="0.01"
+                value="0.50"
+                aria-describedby="threshold-help"
+              />
+              <div class="range-captions">
+                <span>Ko‘proq piksel</span><span>Qat’iyroq chegara</span>
+              </div>
+              <p class="control-hint" id="threshold-help">
+                Chegara o‘zgarsa, niqob qayta hisoblanadi. Modelni qayta ishga
+                tushirish shart emas.
+              </p>
+            </div>
+
+            <div class="analyze-wrap">
+              <button
+                type="button"
+                class="button button-primary"
+                id="analyze-button"
+                disabled
+              >
+                <svg class="icon"><use href="#i-scan" /></svg
+                ><span>Yoriqlarni aniqlash</span
+                ><svg class="icon trailing-icon"><use href="#i-arrow" /></svg>
+              </button>
+              <button
+                type="button"
+                class="text-button"
+                id="cancel-button"
+                hidden
+              >
+                Tahlilni bekor qilish
+              </button>
+              <p class="local-note">
+                <svg class="icon"><use href="#i-lock" /></svg> Yuklangan tasvir
+                serverga yuborilmaydi.
+              </p>
+            </div>
+          </aside>
+
+          <div class="preview-panel">
+            <div class="preview-toolbar">
+              <div
+                class="view-tabs"
+                role="tablist"
+                aria-label="Tasvir ko‘rinishi"
+              >
+                <button
+                  type="button"
+                  class="view-tab active"
+                  role="tab"
+                  aria-selected="true"
+                  data-view="overlay"
+                >
+                  Ustma-ust
+                </button>
+                <button
+                  type="button"
+                  class="view-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-view="original"
+                >
+                  Asl tasvir
+                </button>
+                <button
+                  type="button"
+                  class="view-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-view="mask"
+                >
+                  Niqob
+                </button>
+                <button
+                  type="button"
+                  class="view-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-view="compare"
+                >
+                  A / B
+                </button>
+              </div>
+              <button
+                class="icon-button"
+                id="fullscreen-button"
+                type="button"
+                aria-label="Tasvirni to‘liq ekranda ko‘rish"
+                title="To‘liq ekran"
+              >
+                <svg class="icon"><use href="#i-expand" /></svg>
+              </button>
+            </div>
+
+            <div class="canvas-stage" id="canvas-stage">
+              <div class="stage-corner top-left"></div>
+              <div class="stage-corner top-right"></div>
+              <div class="stage-corner bottom-left"></div>
+              <div class="stage-corner bottom-right"></div>
+              <div class="canvas-heading" id="canvas-heading" hidden>
+                <span class="preview-label" id="preview-label">ASL TASVIR</span
+                ><span id="source-tag" class="source-tag"></span>
+              </div>
+              <div class="canvas-wrap" id="canvas-wrap" hidden>
+                <canvas
+                  id="result-canvas"
+                  role="img"
+                  aria-label="Kern tasviri va segmentatsiya natijasi"
+                ></canvas>
+                <div class="comparison-labels" id="comparison-labels" hidden>
+                  <span id="compare-label-a">A MODELI</span
+                  ><span id="compare-label-b">B MODELI</span>
+                </div>
+                <div class="compare-divider" id="compare-divider" hidden>
+                  <span>‹ ›</span>
+                </div>
+                <input
+                  type="range"
+                  id="compare-slider"
+                  class="compare-slider"
+                  min="0"
+                  max="100"
+                  value="50"
+                  aria-label="A va B modellarini ko‘rsatish nisbatini suring"
+                  hidden
+                />
+              </div>
+              <div class="empty-state" id="empty-state">
+                <div class="empty-scan">
+                  <svg class="icon"><use href="#i-scan" /></svg>
+                </div>
+                <h3>Tahlil tasvirdan boshlanadi</h3>
+                <p>
+                  Kern tasvirini yuklang yoki quyidagi<br />namunalardan birini
+                  tanlang.
+                </p>
+                <span class="empty-format">RGB TASVIR → BINAR NIQOB</span>
+              </div>
+              <div class="busy-overlay" id="busy-overlay" hidden>
+                <div class="busy-spinner"></div>
+                <strong id="busy-title">Model yuklanmoqda…</strong
+                ><span id="busy-detail"
+                  >Birinchi ishga tushirish biroz vaqt olishi mumkin.</span
+                ><progress
+                  id="load-progress"
+                  max="100"
+                  aria-label="Modelni yuklash holati"
+                ></progress>
+              </div>
+              <div
+                class="stage-message"
+                id="stage-message"
+                role="status"
+                hidden
+              ></div>
+              <div class="canvas-legend" id="canvas-legend" hidden>
+                <span><i></i> Yoriq deb belgilangan piksel</span
+                ><span id="resolution-label">256 × 256 model kirishi</span>
+              </div>
+            </div>
+
+            <div class="result-tools">
+              <div class="opacity-control">
+                <label for="opacity">Niqob shaffofligi</label
+                ><input
+                  type="range"
+                  id="opacity"
+                  min="10"
+                  max="90"
+                  value="55"
+                  aria-label="Niqob shaffofligi"
+                /><output id="opacity-output" for="opacity">55%</output>
+              </div>
+              <button
+                type="button"
+                class="button button-secondary download-button"
+                id="download-mask"
+                disabled
+              >
+                <svg class="icon"><use href="#i-download" /></svg>Niqob PNG
+              </button>
+            </div>
+
+            <div class="live-stats" aria-label="Joriy tasvir natijalari">
+              <div class="live-stat">
+                <span class="live-stat-label">Yoriq piksellari ulushi</span
+                ><strong id="coverage-value">—</strong
+                ><span class="live-stat-caption"
+                  >Aniqlik ko‘rsatkichi emas</span
+                >
+              </div>
+              <div class="live-stat">
+                <span class="live-stat-label">Brauzer inferensi</span
+                ><strong id="inference-value">—</strong
+                ><span
+                  class="live-stat-caption"
+                  title="Tasvirni tayyorlash, modelni yuklash va niqobni chizish vaqti kiritilmagan."
+                  >Faqat model hisoblash vaqti</span
+                >
+              </div>
+              <div class="live-stat">
+                <span class="live-stat-label">Tanlangan model</span
+                ><strong class="model-stat" id="active-model-value">—</strong
+                ><span class="live-stat-caption" id="model-size-value"
+                  >Haqiqiy o‘qitilgan vaznlar</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="notice" class="notice" role="alert" hidden>
+          <svg class="icon"><use href="#i-info" /></svg>
+          <p id="notice-text"></p>
+          <button
+            type="button"
+            class="icon-button"
+            id="close-notice"
+            aria-label="Xabarni yopish"
+          >
+            <svg class="icon"><use href="#i-close" /></svg>
+          </button>
+        </div>
+        <div class="example-section">
+          <div class="example-heading">
+            <h3>Namuna bilan sinab ko‘ring</h3>
+            <span id="example-note"
+              >Haqiqiy tasvirlar · manbasi ko‘rsatilgan</span
+            >
+          </div>
+          <div class="example-grid" id="example-grid">
+            <p class="examples-empty">Namuna tasvirlari yuklanmoqda…</p>
+          </div>
+          <p class="source-caption" id="image-source" hidden></p>
+        </div>
+      </section>
+
+      <section
+        class="results-section page-shell"
+        id="results"
+        aria-labelledby="results-heading"
+      >
+        <div class="section-heading">
+          <div>
+            <div class="section-title-line">
+              <span class="section-index">02 /</span>
+              <h2 id="results-heading">O‘lchangan natijalar</h2>
+            </div>
+            <p class="section-description">
+              Ikki model. Bir xil test to‘plami. Qayta tekshirish mumkin bo‘lgan
+              tajriba.
+            </p>
+          </div>
+          <a
+            class="subtle-link"
+            href="./data/metrics.json"
+            target="_blank"
+            rel="noopener"
+            >Natijalar JSON<svg class="icon"><use href="#i-external" /></svg
+          ></a>
+        </div>
+        <div class="dataset-strip" id="dataset-strip">
+          <div>
+            <span class="mini-label">DATASET</span
+            ><strong id="dataset-name">Ma’lumot yuklanmoqda</strong>
+          </div>
+          <div class="split-counts">
+            <div><strong id="train-count">—</strong><span>Train</span></div>
+            <div><strong id="val-count">—</strong><span>Validation</span></div>
+            <div><strong id="test-count">—</strong><span>Test</span></div>
+          </div>
+          <div class="dataset-split-bar" aria-hidden="true">
+            <i id="train-bar"></i><i id="val-bar"></i><i id="test-bar"></i>
+          </div>
+        </div>
+        <div class="metrics-table-wrap">
+          <table class="metrics-table">
+            <caption class="sr-only">
+              A va B modellarining test ko‘rsatkichlari
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Dice <span>↑</span></th>
+                <th scope="col">IoU <span>↑</span></th>
+                <th scope="col">Precision <span>↑</span></th>
+                <th scope="col">Recall <span>↑</span></th>
+                <th scope="col">Parametrlar</th>
+                <th scope="col">O‘qitish vaqti</th>
+              </tr>
+            </thead>
+            <tbody id="metrics-body">
+              <tr>
+                <td colspan="7" class="table-empty">
+                  Tajriba natijalari tekshirilmoqda…
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="metrics-notes">
+          <p id="evaluation-note">
+            Dice va IoU bashorat niqobi bilan etalon niqobning mosligini
+            baholaydi. Ko‘rsatkichlar yuklangan tasvir uchun avtomatik aniqlik
+            va’dasi emas.
+          </p>
+          <p id="selection-note"></p>
+        </div>
+        <div class="results-secondary" id="results-secondary" hidden></div>
+      </section>
+
+      <section
+        class="method-section page-shell"
+        id="method"
+        aria-labelledby="method-heading"
+      >
+        <div class="section-heading">
+          <div>
+            <div class="section-title-line">
+              <span class="section-index">03 /</span>
+              <h2 id="method-heading">Natijaning ortida nima bor?</h2>
+            </div>
+            <p class="section-description">
+              Tajriba shartlari, ma’lumot manbasi va foydalanish chegaralari
+              ochiq ko‘rsatilgan.
+            </p>
+          </div>
+        </div>
+        <div class="method-grid">
+          <article class="method-card">
+            <span class="method-icon"
+              ><svg class="icon"><use href="#i-layers" /></svg
+            ></span>
+            <h3>Ikki arxitektura</h3>
+            <p id="architecture-description">
+              A va B modellari bir xil segmentatsiya vazifasida taqqoslanadi.
+              Modelga RGB tasvir kiradi, chiqishda har bir piksel uchun yoriq
+              ehtimoli hosil bo‘ladi.
+            </p>
+            <div class="method-tag" id="input-tag">RGB / 255 · 256 × 256</div>
+          </article>
+          <article class="method-card">
+            <span class="method-icon"
+              ><svg class="icon"><use href="#i-check" /></svg
+            ></span>
+            <h3>Alohida baholash</h3>
+            <p id="split-description">
+              Modelni tanlash validation natijalariga asoslanadi. Test to‘plami
+              yakuniy baholash uchun saqlanadi; bog‘liq tasvirlarning turli
+              bo‘linmalarga tushishi tekshiriladi.
+            </p>
+            <div class="method-tag">Train → Validation → Test</div>
+          </article>
+          <article class="method-card">
+            <span class="method-icon amber"
+              ><svg class="icon"><use href="#i-info" /></svg
+            ></span>
+            <h3>O‘quv prototipi</h3>
+            <p id="limitation-description">
+              Yoritish, tosh teksturasi va tasvir miqyosi natijaga ta’sir
+              qiladi. Soya yoki qatlam chiziqlari yoriq deb belgilanib qolishi
+              mumkin. Natijani mutaxassis tekshirishi kerak.
+            </p>
+            <div class="method-tag amber-tag">
+              Geologik xulosa o‘rnini bosmaydi
+            </div>
+          </article>
+        </div>
+        <details class="method-details">
+          <summary>
+            <span>Qanday foydalaniladi?</span
+            ><svg class="icon"><use href="#i-chevron" /></svg>
+          </summary>
+          <div class="details-content">
+            <ol>
+              <li>
+                Kern yuzasini yaqin masofadan, bir tekis yoritishda olingan
+                tasvirni tanlang. Bitta qiziqish sohasini kesib yuklash foydali.
+              </li>
+              <li>
+                A yoki B modelini belgilang va «Yoriqlarni aniqlash» tugmasini
+                bosing. Birinchi ishga tushirishda model yuklanadi.
+              </li>
+              <li>
+                Asl tasvir, ustma-ust ko‘rinish va binar niqobni tekshiring.
+                Chegarani o‘zgartirib natijaning sezgirligini ko‘ring.
+              </li>
+              <li>
+                A / B ko‘rinishi uchun ikkala modelni shu tasvirda ishga
+                tushiring. Ajratuvchi chiziqni surib natijalarni solishtiring.
+              </li>
+              <li>
+                «Niqob PNG» orqali qora-oq niqobni saqlang. U asl tasvir
+                o‘lchamiga yaqin qo‘shni usuli bilan qayta o‘lchamlanadi.
+              </li>
+            </ol>
+            <p class="detail-note" id="resize-note">
+              Demo tasvirni modelning kvadrat kirish o‘lchamiga keltiradi. Juda
+              uzun kern tasvirini bo‘laklarga ajratib tahlil qilish mayda
+              yoriqlarni saqlashga yordam beradi.
+            </p>
+          </div>
+        </details>
+        <details class="method-details">
+          <summary>
+            <span>Manbalar va tajriba izohlari</span
+            ><svg class="icon"><use href="#i-chevron" /></svg>
+          </summary>
+          <div class="details-content">
+            <div id="method-notes"></div>
+            <ul class="source-list" id="source-list"></ul>
+            <p class="detail-note">
+              Ilmiy maqolalardagi ko‘rsatkichlar ushbu loyihaning natijalari
+              sifatida ko‘rsatilmaydi. Bu sahifadagi natijalar loyiha
+              tajribalaridan yuklanadi.
+            </p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer page-shell">
+      <div>
+        <a class="footer-brand" href="#">CoreFracture Lab<span> / 11</span></a>
+        <p>Rustamjonov Davronbek Rustamjon o‘g‘li</p>
+      </div>
+      <div class="footer-right">
+        <span>Individual loyiha · Chuqur o‘qitish</span>
+        <div class="footer-links">
+          <a id="github-link" hidden target="_blank" rel="noopener"
+            >GitHub<svg class="icon"><use href="#i-external" /></svg></a
+          ><a id="model-card-link" hidden target="_blank" rel="noopener"
+            >Model kartasi<svg class="icon"><use href="#i-external" /></svg></a
+          ><a id="report-link" hidden target="_blank" rel="noopener"
+            >PDF hisobot<svg class="icon"><use href="#i-external" /></svg></a
+          ><a href="#workspace">Tahlilga qaytish ↑</a>
+        </div>
+      </div>
+    </footer>
+    <div class="sr-only" role="status" aria-live="polite" id="announcer"></div>
+    <noscript
+      ><div class="no-script">
+        Ushbu demo ishlashi uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.
+      </div></noscript
+    >
+  </body>
+</html>

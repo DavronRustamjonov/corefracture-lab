@@ -1,0 +1,13 @@
+{
+  "reviewed_figures": [
+    "artifacts/figures/test_predictions.png",
+    "artifacts/figures/new_predictions.png",
+    "artifacts/figures/learning_curves.png"
+  ],
+  "basis": "Direct visual inspection of actual generated predictions, together with saved per-sample metrics. These observations are descriptive, not proven causal ablations.",
+  "observations": [
+    "0279 tasvirida pastki o‘ngdagi ingichka haqiqiy yoriq o‘tkazib yuborilib, boshqa joylarda uzilgan kichik bo‘laklar belgilangan. 0097 dagi katta yoriq yaxshiroq topiladi, ammo yonidagi ingichka parallel iz to‘liq tiklanmaydi. Bu ko‘lamga bog‘liq xatoni ko‘rsatadi; sababini qat’iy ajratish uchun alohida yuqori o‘lchamli tajriba kerak.",
+    "0262 da asl yoriq maskasi bo‘sh, lekin ikkala model teksturadagi qoramtir chiziqlarni musbat deb belgilagan. 0130 da A bo‘sh natijani to‘g‘ri qaytargan. Shunday qilib, tanlangan misollar muvaffaqiyatli va muvaffaqiyatsiz holatlarni birga ko‘rsatadi."
+  ],
+  "new_examples_note": "0336 yangi misolda qisqa haqiqiy segmentga qo‘shimcha boshqa qoramtir chegaralar ham belgilangan (A Dice0.2037). Qolgan to‘rt musbat misoldagi yuqoriroq Dice bu muvaffaqiyatsizlikni yoki butun testdagi soxta musbatlar muammosini yashirmaydi."
+}

@@ -1,0 +1,12 @@
+{
+  "selected_model": "model_a",
+  "selection_basis": "validation micro Dice at fixed threshold 0.5",
+  "threshold": 0.5,
+  "selection_utc": "2026-12-14T15:11:22.224662+00:00",
+  "test_evaluation_started": false,
+  "validation_dice": {
+    "model_a": 0.4291459948942729,
+    "model_b": 0.4004278837582457
+  },
+  "manifest_sha256": "aa314f209f2fe7ac61f6745be477a6fd798fef6bcdc544ecb675649bf2507432"
+}

@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "selected_model": "model_a",
+  "n_cases": 5,
+  "cases": [
+    {
+      "id": "0108",
+      "group": "viewgroup_0108",
+      "model": "model_a",
+      "checkpoint_sha256": "0b4cab55873f602e5bcbd2a1b307d7bd04981c6873ff59a8a8ec1be1344d741a",
+      "passed": true,
+      "output_width": 1024,
+      "output_height": 1024,
+      "predicted_fracture_fraction": 0.033447265625,
+      "forward_seconds": 0.03898139500006437,
+      "cli_end_to_end_seconds": 1.2466153939999458,
+      "mask_png_sha256": "8e4ad16cc04b24ac117384cdbdcf0b075190678c9fc1af1b1f4d2d43afe92839"
+    },
+    {
+      "id": "0119",
+      "group": "viewgroup_0119",
+      "model": "model_a",
+      "checkpoint_sha256": "0b4cab55873f602e5bcbd2a1b307d7bd04981c6873ff59a8a8ec1be1344d741a",
+      "passed": true,
+      "output_width": 1024,
+      "output_height": 1024,
+      "predicted_fracture_fraction": 0.04638671875,
+      "forward_seconds": 0.02673076199971547,
+      "cli_end_to_end_seconds": 1.1700278289999915,
+      "mask_png_sha256": "4ad44b67dcf5e541ebeea9529da308119a3112aef618ba010d3be76333cd284d"
+    },
+    {
+      "id": "0184",
+      "group": "viewgroup_0184",
+      "model": "model_a",
+      "checkpoint_sha256": "0b4cab55873f602e5bcbd2a1b307d7bd04981c6873ff59a8a8ec1be1344d741a",
+      "passed": true,
+      "output_width": 1024,
+      "output_height": 1024,
+      "predicted_fracture_fraction": 0.0528411865234375,
+      "forward_seconds": 0.02884639600006267,
+      "cli_end_to_end_seconds": 1.2620994419999079,
+      "mask_png_sha256": "7b615cc75886fc7935a534e8a4b6297203b50e2479409a1319c3613826529e27"
+    },
+    {
+      "id": "0216",
+      "group": "viewgroup_0216",
+      "model": "model_a",
+      "checkpoint_sha256": "0b4cab55873f602e5bcbd2a1b307d7bd04981c6873ff59a8a8ec1be1344d741a",
+      "passed": true,
+      "output_width": 1024,
+      "output_height": 1024,
+      "predicted_fracture_fraction": 0.063873291015625,
+      "forward_seconds": 0.028484210999977222,
+      "cli_end_to_end_seconds": 1.1504286869999305,
+      "mask_png_sha256": "8ca87fdd16b3962363243c7643996a13bc5db4d5c812811237d6147df3817ee3"
+    },
+    {
+      "id": "0336",
+      "group": "viewgroup_0336",
+      "model": "model_a",
+      "checkpoint_sha256": "0b4cab55873f602e5bcbd2a1b307d7bd04981c6873ff59a8a8ec1be1344d741a",
+      "passed": true,
+      "output_width": 1024,
+      "output_height": 1024,
+      "predicted_fracture_fraction": 0.0308990478515625,
+      "forward_seconds": 0.03561224700024468,
+      "cli_end_to_end_seconds": 1.2149810360001538,
+      "mask_png_sha256": "f378f5d275c8325027095f3c5ff0a093ced7659b31292b7e4d1e49940b559f71"
+    }
+  ],
+  "scope": "Actual CLI processes reloaded the selected checkpoint and produced masks, overlays and probability arrays.",
+  "postprocessing_verified": "Threshold at network resolution, then nearest-neighbor binary resize, matching the web demo contract.",
+  "limitation": "The five positive images were reserved from the same corpus; this is a functional check, not independent external validation."
+}

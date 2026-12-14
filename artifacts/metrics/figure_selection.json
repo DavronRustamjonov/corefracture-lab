@@ -1,0 +1,26 @@
+{
+  "prepared_ids": [
+    "0002",
+    "0010",
+    "0015",
+    "0006",
+    "0007"
+  ],
+  "test_ids": [
+    "0279",
+    "0101",
+    "0097",
+    "0262",
+    "0130"
+  ],
+  "prepared_selection": "Three fracture-positive and two fracture-negative training examples, with distinct inferred groups where available.",
+  "test_selection": "Worst/median/best positive-mask Dice plus most/least false-positive empty-mask cases of the frozen selected model; visualization only.",
+  "new_ids": [
+    "0108",
+    "0119",
+    "0184",
+    "0216",
+    "0336"
+  ],
+  "new_selection": "First five reserved examples with distinct groups where available."
+}

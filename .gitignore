@@ -1,0 +1,53 @@
+# Local dependencies and transient files
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+node_modules/
+web/dist/
+web/vendor/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.tmp
+*.log
+
+# Dataset bytes remain with the original publisher. Frozen manifests are tracked.
+data/raw/
+data/cha355/
+data/geocrack/
+data/images/
+data/masks/
+data/binary_masks/
+data/downloads/
+*.rar
+*.zip
+*.tar
+*.tar.gz
+
+# Private educational illustrations from CHA355, not redistributed in a public repository.
+artifacts/demo_samples/
+artifacts/private_examples/
+artifacts/figures/prepared_samples.png
+artifacts/figures/test_predictions.png
+artifacts/figures/new_predictions.png
+research/cha355_contact.png
+report/*.pdf
+report/previews/
+
+# Sites or hosting credentials must never be committed.
+.vercel/
+.netlify/
+
+# Private teaching figures and temporary research files
+artifacts/demo_examples/
+artifacts/prototype_predictions/
+artifacts/models/preview_*
+artifacts/metrics/*early_export*
+report/review_page_*.png
+report/*_DRAFT.pdf
+report/build_manifest.json
+report/demo_screenshot.jpg
+research/geocrack_dataverse_metadata.json
+output/

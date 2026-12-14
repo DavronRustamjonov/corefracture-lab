@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "verified_source_pairs": 355,
+  "reconstructed_binary_masks": 355,
+  "test": "Fresh temporary project: actual HTTPS download, SHA256 validation, safe RAR extraction, frozen RGB-mask reconstruction.",
+  "checked_utc": "2026-12-14T15:05:15.357099+00:00",
+  "original_project_data_reused": false,
+  "stdout": "Verified 355 exact source image/annotation pairs and fracture-only binary masks.\nFrozen split retained: {'train': {'images': 245, 'groups': 227, 'positive_images': 95, 'positive_pixels': 3128302, 'total_pixels': 322193449}, 'val': {'images': 52, 'groups': 48, 'positive_images': 20, 'positive_pixels': 708419, 'total_pixels': 73888765}, 'test': {'images': 53, 'groups': 49, 'positive_images': 20, 'positive_pixels': 327334, 'total_pixels': 58806901}, 'new': {'images': 5, 'groups': 5, 'positive_images': 5, 'positive_pixels': 131029, 'total_pixels': 5242880}}\n"
+}

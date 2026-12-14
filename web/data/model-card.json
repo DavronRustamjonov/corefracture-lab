@@ -1,0 +1,156 @@
+{
+  "model_card_version": "1.0",
+  "project": "CoreFracture Lab",
+  "student": "Rustamjonov Davronbek Rustamjon o‘g‘li",
+  "variant": 11,
+  "task": "Real core RGB image binary fracture segmentation",
+  "selected_model": "model_a",
+  "selection_basis": "validation micro Dice at fixed threshold 0.5",
+  "input": {
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "layout": "NCHW",
+    "normalization": "rgb_0_1",
+    "resize": "bilinear"
+  },
+  "models": [
+    {
+      "id": "model_a",
+      "name": "Compact U-Net",
+      "letter": "A",
+      "description": "U-Net · encoder–decoder",
+      "url": "models/model_a.onnx",
+      "input_name": "image",
+      "output_name": "logits",
+      "output_type": "logits",
+      "threshold": 0.5,
+      "checkpoint_epoch": 23,
+      "training_epochs": 32,
+      "sha256": "8f9b274e255930f60e3e1b0aeef0bb3c0d3ce9b9ff534d88bce31a8f7fec4930"
+    },
+    {
+      "id": "model_b",
+      "name": "Residual Attention U-Net",
+      "letter": "B",
+      "description": "Residual + attention · U-Net",
+      "url": "models/model_b.onnx",
+      "input_name": "image",
+      "output_name": "logits",
+      "output_type": "logits",
+      "threshold": 0.5,
+      "checkpoint_epoch": 28,
+      "training_epochs": 32,
+      "sha256": "49b1d2ddcb47527382a9764edf9a03786bebce31bfa5ff54e076bc861888257c"
+    }
+  ],
+  "training_config": {
+    "experiment_id": "corefracture-v1",
+    "seed": 20261214,
+    "manifest": "data/manifest.csv",
+    "image_size": 256,
+    "base_channels": 12,
+    "epochs": 32,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "weight_decay": 1e-05,
+    "loss": "0.5 weighted BCEWithLogits + 0.5 soft Dice",
+    "positive_weight_cap": 20.0,
+    "threshold": 0.5,
+    "selection_metric": "validation micro Dice at fixed threshold 0.5",
+    "num_threads": 4,
+    "num_workers": 0,
+    "pretrained_weights": false,
+    "normalization": "RGB float32 /255, no fitted statistics",
+    "training_augmentation": "rotations by multiples of 90 degrees, horizontal/vertical flips, brightness 0.85..1.15",
+    "assumptions": "Assignment Tables 2 and 3 were missing. Architectures, hyperparameters and metrics were therefore selected and documented by the project, not quoted as teacher-supplied values."
+  },
+  "dataset": {
+    "name": "CHA355 · haqiqiy kern tasvirlari",
+    "train": 245,
+    "validation": 52,
+    "test": 53,
+    "new": 5,
+    "source_url": "https://github.com/zyng886/MFAPNet",
+    "note": "Binar nishon: ochiq va to‘ldirilgan yoriqlar birlashmasi. Quduq identifikatorlari manbada berilmagan. Galereya tasvirlari alohida CC BY maqola illyustratsiyalaridir."
+  },
+  "test_metrics": {
+    "model_a": {
+      "dice": 0.3718198317109388,
+      "iou": 0.2283652871792793,
+      "precision": 0.2718390388651661,
+      "recall": 0.5881309045357274,
+      "accuracy": 0.9890384314195165,
+      "foreground_fraction": 0.005515908295253538,
+      "counts": {
+        "tp": 11268,
+        "fp": 30183,
+        "fn": 7891,
+        "tn": 3424066
+      },
+      "macro_dice": 0.204032073455453,
+      "macro_iou": 0.15750533428196498,
+      "loss": 0.5316910799944176,
+      "group_bootstrap_95pct": {
+        "dice": [
+          0.22747137042330867,
+          0.47533154410109824
+        ],
+        "iou": [
+          0.12833157271509926,
+          0.31176063340282734
+        ]
+      },
+      "positive_images": 20,
+      "empty_images": 33,
+      "empty_images_with_false_positive": 30,
+      "positive_macro_dice": 0.39068499465695034,
+      "positive_macro_iou": 0.2673891358472072
+    },
+    "model_b": {
+      "dice": 0.3441646208589634,
+      "iou": 0.20784953938929518,
+      "precision": 0.23388381727182408,
+      "recall": 0.6512344068062007,
+      "accuracy": 0.9863096992924528,
+      "foreground_fraction": 0.005515908295253538,
+      "counts": {
+        "tp": 12477,
+        "fp": 40870,
+        "fn": 6682,
+        "tn": 3413379
+      },
+      "macro_dice": 0.16985278667332707,
+      "macro_iou": 0.12425729557255873,
+      "loss": 0.519688348725157,
+      "group_bootstrap_95pct": {
+        "dice": [
+          0.19581944476685972,
+          0.46471429073041576
+        ],
+        "iou": [
+          0.10853663888186503,
+          0.30268913589510493
+        ]
+      },
+      "positive_images": 20,
+      "empty_images": 33,
+      "empty_images_with_false_positive": 32,
+      "positive_macro_dice": 0.4001098846843168,
+      "positive_macro_iou": 0.2792818332672806
+    }
+  },
+  "limitations": [
+    "Ikkala model oldindan o‘qitilgan vaznlarsiz, bir xil datasetda 32 epoch davomida o‘qitildi. Seed: 20261214; Adam; batch size: 8; learning rate: 0.001.",
+    "Yakuniy model va checkpointlar faqat validation natijalariga ko‘ra tanlandi. Test to‘plami tanlov yakunlanganidan so‘ng bir marta baholandi.",
+    "Testdagi yoriq piksellari ulushi taxminan 0.55%. Shu sabab faqat umumiy pixel accuracy ko‘rsatkichi sifatni to‘liq ifodalamaydi; jadvalda Dice, IoU, precision va recall berilgan.",
+    "A modeli yoriqsiz 33 tasvirning 30 tasida, B modeli 32 tasida kamida bitta ortiqcha yoriq pikselini chiqardi. Prototip geotexnik xavfsizlik bo‘yicha avtomatik qaror qabul qilish uchun validatsiyalanmagan.",
+    "5 ta rezerv namuna shu korpusdan avvaldan ajratilgan; ular tashqi, mustaqil dataset emas. Public galereya bu rezerv namunalarni o‘z ichiga olmaydi.",
+    "CPU inferens: PyTorch, 4 CPU oqimi, batch 1; 10 qizdirishdan so‘ng 100 o‘lchov medianasi. Brauzer inferensi har ishga tushirishda alohida o‘lchanadi.",
+    "Bir seed va 32 epoch arxitekturalar orasida statistik ustunlik yoki o‘qitish to‘liq yaqinlashganini isbotlamaydi."
+  ],
+  "source_artifact": "artifacts/metrics/experiment_summary.json",
+  "source_summary_sha256": "985d5b2a2a21658d1c27fd74137e04f484dc1c3ccedbad35a3e8d57347304fa8",
+  "public_gallery_attribution": "public-demo-attribution.json"
+}

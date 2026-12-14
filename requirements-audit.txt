@@ -1,0 +1,5 @@
+# Optional: needed only to repeat the full visual-overlap audit. The frozen
+# audited manifest is provided; ordinary model reproduction does not need SIFT.
+-r requirements.txt
+opencv-python-headless==5.1.0.95
+scipy==1.17.0

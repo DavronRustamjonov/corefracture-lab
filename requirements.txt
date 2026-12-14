@@ -1,0 +1,11 @@
+# Tested with Python3.12 on Linux CPU. See artifacts/metrics/*_training.json
+# for the exact recorded environment. This index supplies the CPU torch wheel.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+numpy==2.3.5
+Pillow==13.0.0
+matplotlib==3.10.8
+onnx==1.23.2
+onnxruntime==1.32.0
+nbformat==5.11.1
+libarchive-c==5.3

@@ -1,0 +1,79 @@
+{
+  "name": "CHA355 binary fracture segmentation (author-released real core images)",
+  "source_url": "https://github.com/zyng886/MFAPNet",
+  "download_url": "https://raw.githubusercontent.com/zyng886/MFAPNet/main/CHA355.rar",
+  "paper_url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1331391/full",
+  "paper_doi": "10.3389/feart.2023.1331391",
+  "archive_sha256": "08a188d19cad9bc9e8d6d1025cf727bbabb1e78f1bfca230393f3ffce3ad6621",
+  "manifest_sha256": "aa314f209f2fe7ac61f6745be477a6fd798fef6bcdc544ecb675649bf2507432",
+  "raw_pairs": 355,
+  "positive_images": 140,
+  "target": "Union of open and filled fractures; holes/algae/background are negative.",
+  "rgb_positive_colors": [
+    [
+      255,
+      0,
+      0
+    ],
+    [
+      255,
+      255,
+      0
+    ]
+  ],
+  "numeric_class_ids_are_inconsistent": true,
+  "split_seed": 20261214,
+  "split_counts": {
+    "train": {
+      "images": 245,
+      "groups": 227,
+      "positive_images": 95,
+      "positive_pixels": 3128302,
+      "total_pixels": 322193449
+    },
+    "val": {
+      "images": 52,
+      "groups": 48,
+      "positive_images": 20,
+      "positive_pixels": 708419,
+      "total_pixels": 73888765
+    },
+    "test": {
+      "images": 53,
+      "groups": 49,
+      "positive_images": 20,
+      "positive_pixels": 327334,
+      "total_pixels": 58806901
+    },
+    "new": {
+      "images": 5,
+      "groups": 5,
+      "positive_images": 5,
+      "positive_pixels": 131029,
+      "total_pixels": 5242880
+    }
+  },
+  "main_split_percentages": {
+    "train": 70.0,
+    "val": 14.857142857142858,
+    "test": 15.142857142857144
+  },
+  "new_example_ids": [
+    "0108",
+    "0119",
+    "0184",
+    "0216",
+    "0336"
+  ],
+  "provenance": "These are detectable overlapping-view groups. Borehole/core identities are absent from the public archive; non-overlapping correlated views may remain in different groups. No borehole-independent generalization claim is supported.",
+  "split_method": "Exact decoded-image hashes plus geometric visual-overlap grouping; deterministic label-stratified group allocation. Five positive singleton view groups reserved for app examples before splitting 350 main images into 245/52/53.",
+  "official_split_status": "Article describes 266/71/18, but public RAR contains no split lists or borehole/source names. That exact official split cannot be reproduced.",
+  "license_status": "The author repository calls CHA355 a public dataset and the article links it as the data release. No separate dataset/repository license is supplied. The article is CC BY; that is not asserted as a dataset license. Raw source images are excluded from the public project repository and demo; fetch from the original author URL for research.",
+  "limitations": [
+    "No original borehole/depth IDs in the release, so independent-well generalization cannot be established.",
+    "SIFT grouping detects overlapping/repeated views but cannot discover all non-overlapping views from the same core.",
+    "Five reserved new examples come from the same published corpus; they are not independent external data.",
+    "Binary adaptation differs from the paper's multiclass task; published multiclass metrics are not directly comparable.",
+    "Image dimensions in the archive vary; 269 images are 1024x1024 and 86 have other square resolutions."
+  ]
+}

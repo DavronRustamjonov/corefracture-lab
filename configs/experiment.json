@@ -1,0 +1,22 @@
+{
+  "experiment_id": "corefracture-v1",
+  "seed": 20261214,
+  "manifest": "data/manifest.csv",
+  "image_size": 256,
+  "base_channels": 12,
+  "epochs": 32,
+  "batch_size": 8,
+  "learning_rate": 0.001,
+  "optimizer": "Adam",
+  "weight_decay": 0.00001,
+  "loss": "0.5 weighted BCEWithLogits + 0.5 soft Dice",
+  "positive_weight_cap": 20.0,
+  "threshold": 0.5,
+  "selection_metric": "validation micro Dice at fixed threshold 0.5",
+  "num_threads": 4,
+  "num_workers": 0,
+  "pretrained_weights": false,
+  "normalization": "RGB float32 /255, no fitted statistics",
+  "training_augmentation": "rotations by multiples of 90 degrees, horizontal/vertical flips, brightness 0.85..1.15",
+  "assumptions": "Assignment Tables 2 and 3 were missing. Architectures, hyperparameters and metrics were therefore selected and documented by the project, not quoted as teacher-supplied values."
+}

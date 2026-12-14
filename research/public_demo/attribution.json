@@ -1,0 +1,127 @@
+{
+  "title": "Five published core-image illustrations for a public functional demo",
+  "article_title": "Quantitative characterization of fractures and holes in core rolling scan images based on the MFAPNet deep learning model",
+  "authors": [
+    "Qiang Lai",
+    "Yuyu Wu",
+    "Yu Zeng",
+    "Bing Xie",
+    "Yuanke Jiang",
+    "Li Chen",
+    "Mingzheng Tang",
+    "Fuqiang Lai"
+  ],
+  "year": 2024,
+  "doi": "10.3389/feart.2023.1331391",
+  "article_url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1331391/full",
+  "image_url": "https://www.frontiersin.org/files/Articles/1331391/xml-images/feart-11-1331391-g006.webp",
+  "annotation_url": "https://www.frontiersin.org/files/Articles/1331391/xml-images/feart-11-1331391-g007.webp",
+  "license": "CC BY 4.0 (published article/figures; not a license declaration for the separate CHA355 archive)",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Individual 344x344 image panels were cropped from Figure 6; corresponding display annotation panels were cropped from Figure 7. No retouching or synthesized content. PNG encoding only.",
+  "attribution": "Qiang Lai et al. (2024), Frontiers in Earth Science, doi:10.3389/feart.2023.1331391, Figures 6 and 7, CC BY 4.0. Individual panels cropped; authors do not endorse this demo.",
+  "attribution_uz": "Manba: Qiang Lai va hammualliflar (2024), Frontiers in Earth Science, doi:10.3389/feart.2023.1331391, 6–7-rasmlar. CC BY 4.0. Panellar asl rasmdan qirqib olindi. Maqola mualliflarining ushbu namoyishni qo‘llab-quvvatlashi nazarda tutilmaydi.",
+  "important_uz": "Bular maqolada e’lon qilingan illyustratsiyalardir; modelni mustaqil baholash yoki 5 ta ajratilgan yangi namuna sifatida ishlatilmaydi. Rasm 7 dagi maskalar nashr ko‘rinishidagi ko‘rsatmalar bo‘lib, metrikalar hisoblash uchun asl piksel belgilari o‘rnini bosmaydi.",
+  "samples": [
+    {
+      "id": "published-figure6-01",
+      "image": "figure6_example_01.png",
+      "published_annotation": "figure7_annotation_01.png",
+      "figure": 6,
+      "row": 1,
+      "column": 1,
+      "crop_box_xyxy": [
+        2,
+        2,
+        346,
+        346
+      ],
+      "width": 344,
+      "height": 344,
+      "sha256": "95a5cd42fe398ea64e7742e221a3d3a144e0a1912a7a0c234323043bec85fbc7",
+      "label_uz": "Maqoladagi namuna 1",
+      "provenance": "Cropped from published Figure 6, not copied from the separately distributed CHA355 archive.",
+      "validation_status": "Published illustration only. Membership in CHA355 train/validation/test/new split is not established. Do not count toward the five reserved new examples or independent evaluation."
+    },
+    {
+      "id": "published-figure6-02",
+      "image": "figure6_example_02.png",
+      "published_annotation": "figure7_annotation_02.png",
+      "figure": 6,
+      "row": 1,
+      "column": 3,
+      "crop_box_xyxy": [
+        714,
+        2,
+        1058,
+        346
+      ],
+      "width": 344,
+      "height": 344,
+      "sha256": "778ae631c1966b3d6c1c2fcb5de6f9ae18a928763e067c7a8abc5f9d979265e5",
+      "label_uz": "Maqoladagi namuna 2",
+      "provenance": "Cropped from published Figure 6, not copied from the separately distributed CHA355 archive.",
+      "validation_status": "Published illustration only. Membership in CHA355 train/validation/test/new split is not established. Do not count toward the five reserved new examples or independent evaluation."
+    },
+    {
+      "id": "published-figure6-03",
+      "image": "figure6_example_03.png",
+      "published_annotation": "figure7_annotation_03.png",
+      "figure": 6,
+      "row": 1,
+      "column": 5,
+      "crop_box_xyxy": [
+        1426,
+        2,
+        1770,
+        346
+      ],
+      "width": 344,
+      "height": 344,
+      "sha256": "bd7128864f2f829b6cc61cdfa054816ff8febb27ff47e209ec515d8709d73a94",
+      "label_uz": "Maqoladagi namuna 3",
+      "provenance": "Cropped from published Figure 6, not copied from the separately distributed CHA355 archive.",
+      "validation_status": "Published illustration only. Membership in CHA355 train/validation/test/new split is not established. Do not count toward the five reserved new examples or independent evaluation."
+    },
+    {
+      "id": "published-figure6-04",
+      "image": "figure6_example_04.png",
+      "published_annotation": "figure7_annotation_04.png",
+      "figure": 6,
+      "row": 2,
+      "column": 2,
+      "crop_box_xyxy": [
+        358,
+        358,
+        702,
+        702
+      ],
+      "width": 344,
+      "height": 344,
+      "sha256": "d081a5d6dfeccf8e42b7f4b24fab21be3b0288cef8767c20bf827a9b5487c460",
+      "label_uz": "Maqoladagi namuna 4",
+      "provenance": "Cropped from published Figure 6, not copied from the separately distributed CHA355 archive.",
+      "validation_status": "Published illustration only. Membership in CHA355 train/validation/test/new split is not established. Do not count toward the five reserved new examples or independent evaluation."
+    },
+    {
+      "id": "published-figure6-05",
+      "image": "figure6_example_05.png",
+      "published_annotation": "figure7_annotation_05.png",
+      "figure": 6,
+      "row": 3,
+      "column": 1,
+      "crop_box_xyxy": [
+        2,
+        714,
+        346,
+        1058
+      ],
+      "width": 344,
+      "height": 344,
+      "sha256": "d8d71e6a8ba39a6b8f359127ba121edc625cdf80d73e45e8ffa160c3c2ebdfa6",
+      "label_uz": "Maqoladagi namuna 5",
+      "provenance": "Cropped from published Figure 6, not copied from the separately distributed CHA355 archive.",
+      "validation_status": "Published illustration only. Membership in CHA355 train/validation/test/new split is not established. Do not count toward the five reserved new examples or independent evaluation."
+    }
+  ]
+}

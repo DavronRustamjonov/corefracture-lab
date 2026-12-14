@@ -1,0 +1,183 @@
+{
+  "status": "completed",
+  "experiment_id": "corefracture-v1",
+  "source_artifact": "artifacts/metrics/experiment_summary.json",
+  "source_summary_sha256": "985d5b2a2a21658d1c27fd74137e04f484dc1c3ccedbad35a3e8d57347304fa8",
+  "dataset": {
+    "name": "CHA355 · haqiqiy kern tasvirlari",
+    "train": 245,
+    "validation": 52,
+    "test": 53,
+    "new": 5,
+    "source_url": "https://github.com/zyng886/MFAPNet",
+    "note": "Binar nishon: ochiq va to‘ldirilgan yoriqlar birlashmasi. Quduq identifikatorlari manbada berilmagan. Galereya tasvirlari alohida CC BY maqola illyustratsiyalaridir."
+  },
+  "selected_model": "model_a",
+  "selection_basis": "validation micro Dice (0.50 chegara)",
+  "models": [
+    {
+      "id": "model_a",
+      "name": "Compact U-Net",
+      "parameters": 274849,
+      "model_size_mb": 1.106063,
+      "weights_size_mb": 1.131553,
+      "model_size_format": "ONNX, decimal megabytes",
+      "train_time_seconds": 609.0761362099997,
+      "training_time_scope": "Optimization epochs including validation/checkpoint writes; initial dataset loading excluded.",
+      "inference_ms": 15.66242750004676,
+      "inference_p95_ms": 20.346530799770335,
+      "best_epoch": 23,
+      "test": {
+        "dice": 0.3718198317109388,
+        "iou": 0.2283652871792793,
+        "precision": 0.2718390388651661,
+        "recall": 0.5881309045357274,
+        "accuracy": 0.9890384314195165,
+        "foreground_fraction": 0.005515908295253538,
+        "counts": {
+          "tp": 11268,
+          "fp": 30183,
+          "fn": 7891,
+          "tn": 3424066
+        },
+        "macro_dice": 0.204032073455453,
+        "macro_iou": 0.15750533428196498,
+        "loss": 0.5316910799944176,
+        "group_bootstrap_95pct": {
+          "dice": [
+            0.22747137042330867,
+            0.47533154410109824
+          ],
+          "iou": [
+            0.12833157271509926,
+            0.31176063340282734
+          ]
+        },
+        "positive_images": 20,
+        "empty_images": 33,
+        "empty_images_with_false_positive": 30,
+        "positive_macro_dice": 0.39068499465695034,
+        "positive_macro_iou": 0.2673891358472072
+      },
+      "validation": {
+        "dice": 0.4291459948942729,
+        "iou": 0.27319279417401304,
+        "precision": 0.33300940028780207,
+        "recall": 0.6033180971728458,
+        "accuracy": 0.9860892662635217,
+        "foreground_fraction": 0.008666698749248799,
+        "counts": {
+          "tp": 17819,
+          "fp": 35690,
+          "fn": 11716,
+          "tn": 3342647
+        },
+        "macro_dice": 0.18277833222094195,
+        "macro_iou": 0.13133293301568122,
+        "loss": 0.5390960115652818
+      },
+      "checkpoint_sha256": "0b4cab55873f602e5bcbd2a1b307d7bd04981c6873ff59a8a8ec1be1344d741a",
+      "onnx_sha256": "8f9b274e255930f60e3e1b0aeef0bb3c0d3ce9b9ff534d88bce31a8f7fec4930"
+    },
+    {
+      "id": "model_b",
+      "name": "Residual Attention U-Net",
+      "parameters": 295198,
+      "model_size_mb": 1.192086,
+      "weights_size_mb": 1.232859,
+      "model_size_format": "ONNX, decimal megabytes",
+      "train_time_seconds": 865.4432507710003,
+      "training_time_scope": "Optimization epochs including validation/checkpoint writes; initial dataset loading excluded.",
+      "inference_ms": 23.023173499950644,
+      "inference_p95_ms": 31.256602850180567,
+      "best_epoch": 28,
+      "test": {
+        "dice": 0.3441646208589634,
+        "iou": 0.20784953938929518,
+        "precision": 0.23388381727182408,
+        "recall": 0.6512344068062007,
+        "accuracy": 0.9863096992924528,
+        "foreground_fraction": 0.005515908295253538,
+        "counts": {
+          "tp": 12477,
+          "fp": 40870,
+          "fn": 6682,
+          "tn": 3413379
+        },
+        "macro_dice": 0.16985278667332707,
+        "macro_iou": 0.12425729557255873,
+        "loss": 0.519688348725157,
+        "group_bootstrap_95pct": {
+          "dice": [
+            0.19581944476685972,
+            0.46471429073041576
+          ],
+          "iou": [
+            0.10853663888186503,
+            0.30268913589510493
+          ]
+        },
+        "positive_images": 20,
+        "empty_images": 33,
+        "empty_images_with_false_positive": 32,
+        "positive_macro_dice": 0.4001098846843168,
+        "positive_macro_iou": 0.2792818332672806
+      },
+      "validation": {
+        "dice": 0.4004278837582457,
+        "iou": 0.25033437360677663,
+        "precision": 0.28300222604897307,
+        "recall": 0.6844083291010665,
+        "accuracy": 0.9822370089017428,
+        "foreground_fraction": 0.008666698749248799,
+        "counts": {
+          "tp": 20214,
+          "fp": 51213,
+          "fn": 9321,
+          "tn": 3327124
+        },
+        "macro_dice": 0.21710146688457888,
+        "macro_iou": 0.1622664466992581,
+        "loss": 0.507582792868981
+      },
+      "checkpoint_sha256": "781c649a217ab3645dc816d5c66241b49018180c4a94b93cd9aa0a46bcd248ba",
+      "onnx_sha256": "49b1d2ddcb47527382a9764edf9a03786bebce31bfa5ff54e076bc861888257c"
+    }
+  ],
+  "evaluation": {
+    "threshold": 0.5,
+    "aggregation": "micro",
+    "resolution": [
+      256,
+      256
+    ],
+    "secondary_metrics": "Per-image macro Dice/IoU and source-group bootstrap 95% intervals",
+    "latency_scope": "100 CPU forward passes after10 warmups; batch1; excludes preprocessing/postprocessing",
+    "completed_utc": "2026-12-14T15:11:35.059496+00:00",
+    "note": "Jadval 256×256 o‘lcham va 0.50 chegara bilan qayd etilgan yakuniy baholashdir."
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "device": "cpu",
+    "cuda_available": false,
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "numpy": "2.3.5",
+      "Pillow": "13.0.0",
+      "matplotlib": "3.10.8",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0"
+    }
+  },
+  "notes": [
+    "Ikkala model oldindan o‘qitilgan vaznlarsiz, bir xil datasetda 32 epoch davomida o‘qitildi. Seed: 20261214; Adam; batch size: 8; learning rate: 0.001.",
+    "Yakuniy model va checkpointlar faqat validation natijalariga ko‘ra tanlandi. Test to‘plami tanlov yakunlanganidan so‘ng bir marta baholandi.",
+    "Testdagi yoriq piksellari ulushi taxminan 0.55%. Shu sabab faqat umumiy pixel accuracy ko‘rsatkichi sifatni to‘liq ifodalamaydi; jadvalda Dice, IoU, precision va recall berilgan.",
+    "A modeli yoriqsiz 33 tasvirning 30 tasida, B modeli 32 tasida kamida bitta ortiqcha yoriq pikselini chiqardi. Prototip geotexnik xavfsizlik bo‘yicha avtomatik qaror qabul qilish uchun validatsiyalanmagan.",
+    "5 ta rezerv namuna shu korpusdan avvaldan ajratilgan; ular tashqi, mustaqil dataset emas. Public galereya bu rezerv namunalarni o‘z ichiga olmaydi.",
+    "CPU inferens: PyTorch, 4 CPU oqimi, batch 1; 10 qizdirishdan so‘ng 100 o‘lchov medianasi. Brauzer inferensi har ishga tushirishda alohida o‘lchanadi.",
+    "Bir seed va 32 epoch arxitekturalar orasida statistik ustunlik yoki o‘qitish to‘liq yaqinlashganini isbotlamaydi."
+  ]
+}

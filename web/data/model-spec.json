@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "project": "CoreFracture Lab",
+  "student": "Rustamjonov Davronbek Rustamjon o‘g‘li",
+  "variant": 11,
+  "default_model": "model_a",
+  "input": {
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "layout": "NCHW",
+    "normalization": "rgb_0_1",
+    "resize": "bilinear"
+  },
+  "models": [
+    {
+      "id": "model_a",
+      "name": "Compact U-Net",
+      "letter": "A",
+      "description": "U-Net · encoder–decoder",
+      "url": "models/model_a.onnx",
+      "input_name": "image",
+      "output_name": "logits",
+      "output_type": "logits",
+      "threshold": 0.5,
+      "checkpoint_epoch": 23,
+      "training_epochs": 32,
+      "sha256": "8f9b274e255930f60e3e1b0aeef0bb3c0d3ce9b9ff534d88bce31a8f7fec4930"
+    },
+    {
+      "id": "model_b",
+      "name": "Residual Attention U-Net",
+      "letter": "B",
+      "description": "Residual + attention · U-Net",
+      "url": "models/model_b.onnx",
+      "input_name": "image",
+      "output_name": "logits",
+      "output_type": "logits",
+      "threshold": 0.5,
+      "checkpoint_epoch": 28,
+      "training_epochs": 32,
+      "sha256": "49b1d2ddcb47527382a9764edf9a03786bebce31bfa5ff54e076bc861888257c"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/DavronRustamjonov/corefracture-lab",
+    "model_card": "./data/model-card.json"
+  },
+  "sources": [
+    {
+      "title": "CHA355 — muallif taqdim etgan kern tasvirlari dataseti",
+      "url": "https://github.com/zyng886/MFAPNet",
+      "note": "Alohida dataset litsenziyasi ko‘rsatilmagan; dastlabki fayllar muallif manbasidan olinadi."
+    },
+    {
+      "title": "Quantitative characterization of fractures and holes in core rolling scan images based on the MFAPNet deep learning model",
+      "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1331391/full",
+      "year": 2024,
+      "note": "Kern tasvirlarida ko‘p sinfli segmentatsiya. Bizning tajriba yoriq/fon binar masalasiga moslashtirilgan."
+    },
+    {
+      "title": "Namuna tasvirlari litsenziyasi — Creative Commons Attribution 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Qiang Lai va hammualliflar (2024) maqolasining 6-rasmidan qirqib olingan panellar."
+    }
+  ],
+  "notes": [
+    "Topshiriq nusxasida 2–3-jadvallar mavjud emas. Model arxitekturalari, boshlang‘ich parametrlar va metrikalar loyiha uchun asoslangan tanlov sifatida belgilanadi.",
+    "Ochiq galereyadagi 5 tasvir Qiang Lai va hammualliflar (2024) maqolasining 6-rasmidan qirqib olindi (CC BY 4.0). Ular funksional namoyish uchun; o‘qitishga kirishi aniqlanmagan va mustaqil test sifatida hisoblanmaydi."
+  ],
+  "architecture_description": "A — ixcham U-Net. B — residual ulanishlar va attention bloklari qo‘shilgan U-Net. Ikkala model bir xil RGB tasvirda yoriq/fon segmentatsiyasini bajaradi; natija har bir piksel uchun hisoblanadi.",
+  "split_description": "245/52/53 tasvir train/validation/test uchun, 5 tasvir rezervga ajratildi. Takroriy va qoplashuvchi ko‘rinishlar bir guruhda saqlandi. Quduq identifikatorlari berilmaganligi sabab quduqlar bo‘yicha mustaqillik tasdiqlanmaydi.",
+  "limitation_description": "Yoriqsiz 33 test tasvirida A modeli 30 tasiga, B modeli 32 tasiga kamida bitta yoriq pikselini noto‘g‘ri belgiladi. Mayda ortiqcha belgilar ko‘p; natijani mutaxassis tekshirishi kerak."
+}
