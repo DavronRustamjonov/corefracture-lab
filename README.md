@@ -6,7 +6,7 @@
 **Talaba:** Rustamjonov Davronbek Rustamjon o‘g‘li · **Guruh:** 261-23  
 **Tekshirdi:** Jurayev Dilshod
 
-[GitHub](https://github.com/DavronRustamjonov/corefracture-lab) · [Model kartasi](docs/MODEL_CARD.md) · [Tadqiqot sharhi](research/literature_review_uz.md) · [Manbalar auditi](research/sources.json)
+[GitHub](https://github.com/DavronRustamjonov/corefracture-lab) · [Jonli demo](https://corefracture-lab.vercel.app) · [Model kartasi](docs/MODEL_CARD.md) · [Tadqiqot sharhi](research/literature_review_uz.md) · [Manbalar auditi](research/sources.json)
 
 Burg‘ilash kerni tasviridagi ochiq va to‘ldirilgan yoriqlarni pikselma-piksel ajratib, binar niqob hosil qiluvchi qayta tekshiriladigan o‘quv loyihasi. **Ikkala neyron tarmoq haqiqatan o‘qitilgan.** Saqlangan PyTorch va ONNX vaznlari, haqiqiy epoch loglari, ajratilgan test natijalari, notebook va ishlaydigan brauzer prototipi mavjud. Hech qanday sintetik o‘lchov yoki tasodifiy niqob ishlatilmagan.
 

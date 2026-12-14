@@ -1,0 +1,32 @@
+{
+  "url": "https://corefracture-lab.vercel.app",
+  "browser": "Chrome cloud browser",
+  "checks": {
+    "file_input_upload": true,
+    "both_models_inference": true,
+    "ab_comparison": true,
+    "binary_png_download": true,
+    "mask_original_dimensions": [
+      344,
+      344
+    ],
+    "mask_rgba_colors": [
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        255,
+        255,
+        255
+      ]
+    ],
+    "app_origin_console_errors": []
+  },
+  "sample_origin": "CC BY 4.0 article Figure6 panel02, local file upload test; not independent new test data",
+  "screenshot": "CoreFracture_Lab_demo.jpg",
+  "note": "Per-run browser timing is not a benchmark. Quantitative test scores are in experiment_summary.json."
+}

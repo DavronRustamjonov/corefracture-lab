@@ -636,13 +636,14 @@ def main():
         ["2. Model", "A/B variantini tanlash; ONNX modeli brauzer xotirasiga yuklanadi"],
         ["3. Hisoblash", "RGB /255, 256×256 kirish → logits → sigmoid ehtimol xaritasi"],
         ["4. Natija", "Chegara 256×256 da qo‘llanadi; binar maska asl o‘lchamga nearest-neighbor bilan qaytariladi"],
-        ["5. Eksport", "Maska va vizual ustma-ust natijani yuklab olish"]], [0.19, 0.81], True))
+        ["5. Eksport", "Binar maskani PNG formatida yuklab olish"]], [0.19, 0.81], True))
     screenshot = next((ROOT / name for name in ("report/demo_screenshot.jpg", "report/demo_screenshot.png")
                        if (ROOT / name).exists()), None)
     if screenshot is not None:
         story.extend(figure(str(screenshot.relative_to(ROOT)),
-                            "7-rasm. Haqiqiy brauzer inferensiyasidan keyingi prototip. Galereyadagi maqola panellari "
-                            "CC BY illyustratsiyalari; ular test yoki rezerv yangi misollar o‘rnini bosmaydi.", max_height=260))
+                            "7-rasm. Jonli saytdagi haqiqiy A/B taqqoslash sinovi. Yuklangan namuna — Lai va hammualliflar "
+                            "(2024), 6-rasm panelidan olingan CC BY 4.0 illyustratsiya [S06](https://doi.org/10.3389/feart.2023.1331391). "
+                            "Bu tashqi test emas; ekrandagi bir martalik vaqt statistik latency o‘lchovini almashtirmaydi.", max_height=260))
     story += [sub("Tekshiruv va chegaralar"),
         p("Model xatosi yuz bersa, foydalanuvchiga tayyor maska o‘rniga xato holati ko‘rsatilishi kerak. "
           "Hisobotdagi ko‘rsatkichlar har doim 0.5 chegara uchun; foydalanuvchi slayderni o‘zgartirsa, "

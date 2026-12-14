@@ -1,0 +1,43 @@
+{
+  "github_url": "https://github.com/DavronRustamjonov/corefracture-lab",
+  "branch": "rizq",
+  "code_commit": "db6a160d393a5d8b71a1952e42b8e9fc0c681d9f",
+  "vercel_project_id": "prj_uQc6HbnpxNOgEXWyYcCM26td6vUe",
+  "deployment_id": "dpl_6EsEz4NVDYCcR53XiBSu3v7ujo2m",
+  "environment": "production",
+  "status": "READY",
+  "demo_url": "https://corefracture-lab.vercel.app",
+  "http_verification": [
+    {
+      "path": "/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/models/model_a.onnx",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "sha256": "8f9b274e255930f60e3e1b0aeef0bb3c0d3ce9b9ff534d88bce31a8f7fec4930",
+      "matches_local": true
+    },
+    {
+      "path": "/models/model_b.onnx",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "sha256": "49b1d2ddcb47527382a9764edf9a03786bebce31bfa5ff54e076bc861888257c",
+      "matches_local": true
+    },
+    {
+      "path": "/data/metrics.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "4aa0f9cfe13105db54a3837ed8681668218161c5054cf2d578cc1df157b877c7",
+      "matches_local": true
+    },
+    {
+      "path": "/vendor/ort-wasm-simd-threaded.wasm",
+      "status": 200,
+      "content_type": "application/wasm"
+    }
+  ]
+}
