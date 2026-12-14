@@ -37,6 +37,7 @@ inputs = [
     "artifacts/metrics/model_selection.json", "artifacts/metrics/onnx_parity.json",
     "research/sources.json", "research/literature_review_uz.md", "src/corefracture/models.py",
     "report/build_report.py", "report/error_analysis_notes.json", "report/demo_screenshot.png", "report/demo_screenshot.jpg",
+    "report/assets/tatu_official.png", "report/assets/tatu_logo_source.json",
 ]
 manifest = {
     "pdf": str(PDF.relative_to(ROOT)), "pdf_sha256": digest(PDF),

@@ -123,6 +123,14 @@ def styles():
                                        textColor=colors.HexColor("#87D8CE"), spaceAfter=20),
         "coversub": ParagraphStyle("CoverSub", fontName="UI", fontSize=12, leading=18,
                                    textColor=colors.HexColor("#DAE6F1"), spaceAfter=10),
+        "coverinstitution": ParagraphStyle("CoverInstitution", fontName="UIBold", fontSize=12.5,
+                                           leading=17.5, textColor=colors.white),
+        "demolabel": ParagraphStyle("DemoLabel", fontName="UIBold", fontSize=8.5, leading=11,
+                                    textColor=MUTED, spaceAfter=5),
+        "demolink": ParagraphStyle("DemoLink", fontName="UIBold", fontSize=15, leading=20,
+                                   textColor=TEAL),
+        "demolinkcompact": ParagraphStyle("DemoLinkCompact", fontName="UIBold", fontSize=13.5,
+                                          leading=18, textColor=TEAL),
     }
     return result
 
@@ -157,6 +165,10 @@ def main():
     register_fonts()
     st = styles()
     info = read_json("docs/project_info.json")
+    logo_source = read_json("report/assets/tatu_logo_source.json")
+    logo_path = OUT / "assets/tatu_official.png"
+    if hashlib.sha256(logo_path.read_bytes()).hexdigest() != logo_source["sha256"]:
+        raise RuntimeError("The official university logo must retain its original source bytes.")
     data = read_json("data/dataset_metadata.json")
     config = read_json("configs/experiment.json")
     architectures = read_json("artifacts/metrics/model_architectures.json")
@@ -216,6 +228,23 @@ def main():
                                ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
         return t
 
+    def demo_box(url, compact=False):
+        label = "JONLI DEMO · VERCEL" if not compact else "AMALIY PROTOTIPNI OCHISH · VERCEL"
+        content = [p(label, "demolabel"),
+                   p(f"[{url}]({url})", "demolinkcompact" if compact else "demolink")]
+        t = Table([[content]], colWidths=[CONTENT])
+        t.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), PALE),
+            ("BOX", (0, 0), (-1, -1), 0.6, LINE),
+            ("LINEBEFORE", (0, 0), (0, -1), 3, TEAL),
+            ("LEFTPADDING", (0, 0), (-1, -1), 12),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 12),
+            ("TOPPADDING", (0, 0), (-1, -1), 8 if compact else 11),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 8 if compact else 11),
+        ]))
+        t.spaceAfter = 10 if compact else 0
+        return t
+
     def figure(relative, caption, max_height=460, max_width=CONTENT):
         path = ROOT / relative
         if not path.exists():
@@ -272,8 +301,21 @@ def main():
         canvas.setLineWidth(1)
         canvas.circle(WIDTH + 35, HEIGHT - 150, 155, fill=0, stroke=1)
         canvas.circle(WIDTH + 35, HEIGHT - 150, 195, fill=0, stroke=1)
-        canvas.setFillColor(TEAL)
-        canvas.rect(MARGIN, HEIGHT - 52, 54, 5, fill=1, stroke=0)
+        # Embed the original official PNG unchanged, with its square aspect ratio.
+        canvas.setFillColor(colors.white)
+        canvas.roundRect(MARGIN - 4, HEIGHT - 147, 90, 90, 6, fill=1, stroke=0)
+        canvas.drawImage(str(logo_path), MARGIN, HEIGHT - 143, width=82, height=82,
+                         mask="auto", preserveAspectRatio=True)
+        institution = p("Muhammad al-Xorazmiy nomidagi<br/>Toshkent axborot texnologiyalari<br/>universiteti",
+                        "coverinstitution", raw=True)
+        institution.wrapOn(canvas, CONTENT - 105, 60)
+        institution.drawOn(canvas, MARGIN + 105, HEIGHT - 124)
+        canvas.setFillColor(colors.HexColor("#87D8CE"))
+        canvas.setFont("UI", 8)
+        canvas.drawString(MARGIN + 105, HEIGHT - 139, "tuit.uz · rasmiy universitet logotipi")
+        canvas.linkURL(logo_source["source_page"],
+                       (MARGIN + 105, HEIGHT - 142, MARGIN + 247, HEIGHT - 131),
+                       relative=0, thickness=0)
         canvas.setFillColor(MUTED)
         canvas.setFont("UI", 8)
         canvas.drawString(MARGIN, 33, "14-dekabr 2026  ·  O‘quv-tadqiqot loyihasi")
@@ -291,15 +333,17 @@ def main():
                           PageTemplate(id="body", frames=[frame], onPage=header)])
 
     # 1. Cover.
-    story += [Spacer(1, 28), p("DEEP LEARNING  /  4-TOPSHIRIQ", "covereyebrow"),
+    story += [Spacer(1, 110), p("DEEP LEARNING  /  4-TOPSHIRIQ", "covereyebrow"),
               p("Kern tasvirida<br/>yoriqlarni<br/>segmentatsiya qilish", "coverwhite", raw=True),
               p("Ikki neyron tarmoqni bir xil ma’lumotlarda<br/>o‘qitish, baholash va amaliy prototip", "coversub", raw=True),
-              Spacer(1, 106)]
+              Spacer(1, 24)]
     story.append(table([["LOYIHA REKVIZITLARI", ""],
                         ["Bajardi", info["student"]], ["Guruh", info["group"]],
                         ["Tekshirdi", info["reviewer"]], ["Fan", info["course"]],
                         ["Variant", str(info["variant"]) + " — binar segmentatsiya"]], [0.25, 0.75]))
-    story += [Spacer(1, 18), p("355 ta haqiqiy kern tasviri va muallif maskalari. "
+    if info.get("demo_url"):
+        story += [Spacer(1, 18), demo_box(info["demo_url"])]
+    story += [Spacer(1, 14), p("355 ta haqiqiy kern tasviri va muallif maskalari. "
                               "245 / 52 / 53 asosiy bo‘linma hamda 5 ta oldindan ajratilgan yangi misol.", "small"),
               NextPageTemplate("body")]
 
@@ -627,7 +671,7 @@ def main():
     demo_url = info.get("demo_url")
     github_url = info.get("github_url")
     if demo_url:
-        story.append(p(f"Jonli namoyish: [{demo_url}]({demo_url})", "small"))
+        story.append(demo_box(demo_url, compact=True))
     else:
         story.append(p("Jonli namoyish manzili docs/project_info.json orqali yakuniy yig‘ishda kiritiladi. "
                        "Mahalliy ishga tushirish web/README.md da berilgan.", "small"))
