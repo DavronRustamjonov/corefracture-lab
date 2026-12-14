@@ -1,0 +1,203 @@
+{
+  "purpose": "Report-only formal monochrome rendering; no model runs or metric recomputation.",
+  "font_family": "Liberation Serif",
+  "source_hashes": {
+    "artifacts/metrics/model_architectures.json": "572d2e3030e6525b2534e956278e80c3f29439e5a0b1098911148edd9e745842",
+    "artifacts/metrics/experiment_summary.json": "985d5b2a2a21658d1c27fd74137e04f484dc1c3ccedbad35a3e8d57347304fa8",
+    "configs/experiment.json": "574810992d088ce9aa218d6183fb77169cae8140bda9437cd03973b103ac8ab7",
+    "artifacts/metrics/model_a_history.csv": "da6cbbb3ec3c92168037bbfbb79ec2e94568781b2bb862e5bbc6a7adb460942d",
+    "artifacts/metrics/model_b_history.csv": "eef0bf38bc32cb4bc3e2cf07e39e12a5a3f1fa78eea6be83fd5f07f5b28bb236",
+    "artifacts/models/model_a.pt": "0b4cab55873f602e5bcbd2a1b307d7bd04981c6873ff59a8a8ec1be1344d741a",
+    "artifacts/models/model_a.onnx": "8f9b274e255930f60e3e1b0aeef0bb3c0d3ce9b9ff534d88bce31a8f7fec4930",
+    "artifacts/models/model_b.pt": "781c649a217ab3645dc816d5c66241b49018180c4a94b93cd9aa0a46bcd248ba",
+    "artifacts/models/model_b.onnx": "49b1d2ddcb47527382a9764edf9a03786bebce31bfa5ff54e076bc861888257c"
+  },
+  "source_hashes_unchanged": true,
+  "all_256_plotted_values_match_frozen_csv": true,
+  "series": [
+    {
+      "model": "model_a",
+      "series": "train_loss",
+      "points": 32,
+      "matches_source_csv": true
+    },
+    {
+      "model": "model_a",
+      "series": "val_loss",
+      "points": 32,
+      "matches_source_csv": true
+    },
+    {
+      "model": "model_a",
+      "series": "val_dice",
+      "points": 32,
+      "matches_source_csv": true
+    },
+    {
+      "model": "model_a",
+      "series": "val_iou",
+      "points": 32,
+      "matches_source_csv": true
+    },
+    {
+      "model": "model_b",
+      "series": "train_loss",
+      "points": 32,
+      "matches_source_csv": true
+    },
+    {
+      "model": "model_b",
+      "series": "val_loss",
+      "points": 32,
+      "matches_source_csv": true
+    },
+    {
+      "model": "model_b",
+      "series": "val_dice",
+      "points": 32,
+      "matches_source_csv": true
+    },
+    {
+      "model": "model_b",
+      "series": "val_iou",
+      "points": 32,
+      "matches_source_csv": true
+    }
+  ],
+  "architecture_shapes": [
+    {
+      "model": "model_a",
+      "parameters": 274849,
+      "input_bchw": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "output_bchw": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "stages": [
+        {
+          "encoder": 1,
+          "decoder": 1,
+          "shape_hwc": [
+            256,
+            256,
+            12
+          ]
+        },
+        {
+          "encoder": 2,
+          "decoder": 2,
+          "shape_hwc": [
+            128,
+            128,
+            24
+          ]
+        },
+        {
+          "encoder": 3,
+          "decoder": 3,
+          "shape_hwc": [
+            64,
+            64,
+            48
+          ]
+        }
+      ],
+      "bottleneck_hwc": [
+        32,
+        32,
+        96
+      ],
+      "values_source": "artifacts/metrics/model_architectures.json"
+    },
+    {
+      "model": "model_b",
+      "parameters": 295198,
+      "input_bchw": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "output_bchw": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "stages": [
+        {
+          "encoder": 1,
+          "decoder": 1,
+          "shape_hwc": [
+            256,
+            256,
+            12
+          ]
+        },
+        {
+          "encoder": 2,
+          "decoder": 2,
+          "shape_hwc": [
+            128,
+            128,
+            24
+          ]
+        },
+        {
+          "encoder": 3,
+          "decoder": 3,
+          "shape_hwc": [
+            64,
+            64,
+            48
+          ]
+        }
+      ],
+      "bottleneck_hwc": [
+        32,
+        32,
+        96
+      ],
+      "values_source": "artifacts/metrics/model_architectures.json"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "report/assets/formal/learning_curves.png",
+      "size_pixels": [
+        2667,
+        1707
+      ],
+      "neutral_grayscale_rgb": true,
+      "sha256": "ba3e993e549695caee8ff4559eb9d8b73785959b7c33861b54fed74f2f2a4e39"
+    },
+    {
+      "file": "report/assets/formal/model_a_architecture.png",
+      "size_pixels": [
+        2000,
+        1437
+      ],
+      "neutral_grayscale_rgb": true,
+      "sha256": "b8388692661edab292e08f7b5bb28041c121735c148274d05de3b5a3aa35936b"
+    },
+    {
+      "file": "report/assets/formal/model_b_architecture.png",
+      "size_pixels": [
+        2000,
+        1437
+      ],
+      "neutral_grayscale_rgb": true,
+      "sha256": "109e342a79bad19e96664ed989f54c05666ec9dca269c3c5f8025726e97a6640"
+    }
+  ],
+  "comparison_plot": "Not rendered: the report does not embed model_comparison.png.",
+  "line_styles": "Train/Dice: black solid circle; Validation/IoU: dark-gray dashed square; all legend text black.",
+  "diagram_styles": "Black serif labels, unfilled white boxes with black outlines, solid flow arrows and dashed skip arrows."
+}

@@ -36,13 +36,9 @@ OUT = ROOT / "report"
 WIDTH, HEIGHT = A4
 MARGIN = 46
 CONTENT = WIDTH - 2 * MARGIN
-NAVY = colors.HexColor("#152B43")
-TEAL = colors.HexColor("#087F77")
-INK = colors.HexColor("#213044")
-MUTED = colors.HexColor("#526579")
-PALE = colors.HexColor("#EFF5F6")
-LINE = colors.HexColor("#D4DFE4")
-GOLD = colors.HexColor("#BC8A43")
+INK = colors.black
+MUTED = colors.black
+LINE = colors.HexColor("#999999")
 
 
 def read_json(path, required=True):
@@ -78,8 +74,8 @@ def register_fonts():
         "Body": ["noto/NotoSerif-Regular.ttf", "NotoSerif-Regular.ttf"],
         "BodyBold": ["noto/NotoSerif-Bold.ttf", "NotoSerif-Bold.ttf"],
         "BodyItalic": ["noto/NotoSerif-Italic.ttf", "NotoSerif-Italic.ttf"],
-        "UI": ["artifacts/inter/Inter_400Regular.ttf", "noto/NotoSans-Regular.ttf", "NotoSans-Regular.ttf"],
-        "UIBold": ["artifacts/inter/Inter_700Bold.ttf", "noto/NotoSans-Bold.ttf", "NotoSans-Bold.ttf"],
+        "UI": ["noto/NotoSerif-Regular.ttf", "NotoSerif-Regular.ttf"],
+        "UIBold": ["noto/NotoSerif-Bold.ttf", "NotoSerif-Bold.ttf"],
         "Code": ["dejavu/DejaVuSansMono.ttf", "DejaVuSansMono.ttf"],
     }
     for name, relative_paths in choices.items():
@@ -99,45 +95,47 @@ def styles():
                                textColor=INK, spaceAfter=7.5, allowWidows=0, allowOrphans=0),
         "small": ParagraphStyle("S", fontName="Body", fontSize=9.15, leading=12.5,
                                 textColor=INK, spaceAfter=6),
-        "h1": ParagraphStyle("H1", fontName="UIBold", fontSize=18, leading=23,
-                             textColor=NAVY, spaceAfter=14, keepWithNext=True),
+        "h1": ParagraphStyle("H1", fontName="BodyBold", fontSize=16, leading=21,
+                             textColor=INK, spaceAfter=14, keepWithNext=True),
         "h2": ParagraphStyle("H2", fontName="UIBold", fontSize=11.5, leading=15.5,
-                             textColor=TEAL, spaceBefore=6, spaceAfter=6, keepWithNext=True),
+                             textColor=INK, spaceBefore=6, spaceAfter=6, keepWithNext=True),
         "caption": ParagraphStyle("Caption", fontName="UI", fontSize=8.2, leading=11.2,
                                   textColor=MUTED, spaceBefore=5, spaceAfter=9),
-        "table": ParagraphStyle("TableCell", fontName="UI", fontSize=8.55, leading=11.6, textColor=INK),
-        "tablehead": ParagraphStyle("TableHead", fontName="UIBold", fontSize=8.55, leading=11.5, textColor=colors.white),
+        "table": ParagraphStyle("TableCell", fontName="Body", fontSize=8.4, leading=11.4, textColor=INK),
+        "tablehead": ParagraphStyle("TableHead", fontName="BodyBold", fontSize=8.4, leading=11.4, textColor=INK),
         "source": ParagraphStyle("Source", fontName="Body", fontSize=8.25, leading=11,
                                  textColor=INK, spaceAfter=2),
         "url": ParagraphStyle("URL", fontName="UI", fontSize=7.25, leading=9.5,
-                              textColor=TEAL, spaceAfter=5, wordWrap="CJK"),
+                              textColor=INK, spaceAfter=5, wordWrap="CJK"),
         "code": ParagraphStyle("CodeBlock", fontName="Code", fontSize=7.4, leading=9.5,
                                textColor=INK, spaceAfter=5),
         "command": ParagraphStyle("Command", fontName="Code", fontSize=8, leading=11,
-                                  textColor=NAVY, backColor=PALE, borderPadding=8, spaceAfter=9),
+                                  textColor=INK, borderPadding=8, spaceAfter=9),
         "formula": ParagraphStyle("Formula", fontName="UI", fontSize=10, leading=16,
-                                  textColor=NAVY, backColor=PALE, borderPadding=9, spaceBefore=5, spaceAfter=12),
-        "coverwhite": ParagraphStyle("CoverWhite", fontName="UIBold", fontSize=29, leading=36,
-                                     textColor=colors.white, spaceAfter=16),
-        "covereyebrow": ParagraphStyle("CoverEyebrow", fontName="UIBold", fontSize=11.2, leading=17,
-                                       textColor=colors.HexColor("#87D8CE"), spaceAfter=20),
-        "coversub": ParagraphStyle("CoverSub", fontName="UI", fontSize=12, leading=18,
-                                   textColor=colors.HexColor("#DAE6F1"), spaceAfter=10),
-        "coverinstitution": ParagraphStyle("CoverInstitution", fontName="UIBold", fontSize=12.5,
-                                           leading=17.5, textColor=colors.white),
-        "demolabel": ParagraphStyle("DemoLabel", fontName="UIBold", fontSize=8.5, leading=11,
-                                    textColor=MUTED, spaceAfter=5),
-        "demolink": ParagraphStyle("DemoLink", fontName="UIBold", fontSize=15, leading=20,
-                                   textColor=TEAL),
-        "demolinkcompact": ParagraphStyle("DemoLinkCompact", fontName="UIBold", fontSize=13.5,
-                                          leading=18, textColor=TEAL),
+                                  textColor=INK, borderPadding=9, spaceBefore=5, spaceAfter=12),
+        "covertitle": ParagraphStyle("CoverTitle", fontName="BodyBold", fontSize=17, leading=24,
+                                     textColor=INK, alignment=TA_CENTER, spaceAfter=14),
+        "coverassignment": ParagraphStyle("CoverAssignment", fontName="BodyBold", fontSize=13, leading=19,
+                                           textColor=INK, alignment=TA_CENTER, spaceAfter=10),
+        "coversub": ParagraphStyle("CoverSub", fontName="Body", fontSize=11, leading=16,
+                                   textColor=INK, alignment=TA_CENTER, spaceAfter=9),
+        "coverinstitution": ParagraphStyle("CoverInstitution", fontName="BodyBold", fontSize=12,
+                                           leading=18, textColor=INK, alignment=TA_CENTER),
+        "coverdetails": ParagraphStyle("CoverDetails", fontName="Body", fontSize=10.8, leading=17,
+                                       textColor=INK, spaceAfter=8),
+        "covernote": ParagraphStyle("CoverNote", fontName="Body", fontSize=8.8, leading=13,
+                                    textColor=INK, alignment=TA_CENTER),
+        "demolink": ParagraphStyle("DemoLink", fontName="Body", fontSize=10.5, leading=16,
+                                   textColor=INK, alignment=TA_CENTER, spaceAfter=10),
+        "demolinkcompact": ParagraphStyle("DemoLinkCompact", fontName="Body", fontSize=10.2,
+                                          leading=15, textColor=INK, spaceAfter=12),
     }
     return result
 
 
 def inline(text):
     text = escape(str(text))
-    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<link href="{m.group(2)}" color="#087F77">{m.group(1)}</link>', text)
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<link href="{m.group(2)}" color="#000000">{m.group(1)}</link>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
     text = re.sub(r"`([^`]+)`", r'<font name="Code" size="8.3">\1</font>', text)
     # Noto Serif lacks several mathematical symbols; the embedded monospace
@@ -166,9 +164,9 @@ def main():
     st = styles()
     info = read_json("docs/project_info.json")
     logo_source = read_json("report/assets/tatu_logo_source.json")
-    logo_path = OUT / "assets/tatu_official.png"
+    logo_path = ROOT / logo_source["local_asset"]
     if hashlib.sha256(logo_path.read_bytes()).hexdigest() != logo_source["sha256"]:
-        raise RuntimeError("The official university logo must retain its original source bytes.")
+        raise RuntimeError("The user-provided logo must retain its exact original bytes.")
     data = read_json("data/dataset_metadata.json")
     config = read_json("configs/experiment.json")
     architectures = read_json("artifacts/metrics/model_architectures.json")
@@ -206,9 +204,8 @@ def main():
             converted.append([p(str(cell), "tablehead" if i == 0 else "table") for cell in row])
         t = Table(converted, colWidths=[CONTENT * x for x in widths], repeatRows=1, hAlign="LEFT")
         t.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), NAVY),
-            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, PALE]),
-            ("LINEBELOW", (0, 0), (-1, 0), 0.7, TEAL),
+            ("LINEABOVE", (0, 0), (-1, 0), 0.5, LINE),
+            ("LINEBELOW", (0, 0), (-1, 0), 0.5, LINE),
             ("LINEBELOW", (0, 1), (-1, -1), 0.3, LINE),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 6),
@@ -220,30 +217,18 @@ def main():
 
     def callout(text):
         t = Table([[p(text, "small")]], colWidths=[CONTENT])
-        t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), PALE),
-                               ("LINEBEFORE", (0, 0), (0, -1), 3, TEAL),
-                               ("LEFTPADDING", (0, 0), (-1, -1), 12),
-                               ("RIGHTPADDING", (0, 0), (-1, -1), 12),
-                               ("TOPPADDING", (0, 0), (-1, -1), 10),
+        t.setStyle(TableStyle([("LINEABOVE", (0, 0), (-1, -1), 0.4, LINE),
+                               ("LINEBELOW", (0, 0), (-1, -1), 0.4, LINE),
+                               ("LEFTPADDING", (0, 0), (-1, -1), 6),
+                               ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+                               ("TOPPADDING", (0, 0), (-1, -1), 7),
                                ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
         return t
 
     def demo_box(url, compact=False):
-        label = "JONLI DEMO · VERCEL" if not compact else "AMALIY PROTOTIPNI OCHISH · VERCEL"
-        content = [p(label, "demolabel"),
-                   p(f"[{url}]({url})", "demolinkcompact" if compact else "demolink")]
-        t = Table([[content]], colWidths=[CONTENT])
-        t.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, -1), PALE),
-            ("BOX", (0, 0), (-1, -1), 0.6, LINE),
-            ("LINEBEFORE", (0, 0), (0, -1), 3, TEAL),
-            ("LEFTPADDING", (0, 0), (-1, -1), 12),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 12),
-            ("TOPPADDING", (0, 0), (-1, -1), 8 if compact else 11),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 8 if compact else 11),
-        ]))
-        t.spaceAfter = 10 if compact else 0
-        return t
+        label = "Amaliy prototip (Vercel)"
+        link = f'<link href="{escape(url)}" color="#000000"><u>{escape(url)}</u></link>'
+        return p(f"{label}: {link}", "demolinkcompact" if compact else "demolink", raw=True)
 
     def figure(relative, caption, max_height=460, max_width=CONTENT):
         path = ROOT / relative
@@ -278,48 +263,29 @@ def main():
 
     def header(canvas, doc):
         canvas.saveState()
-        canvas.setFillColor(TEAL)
-        canvas.rect(MARGIN, HEIGHT - 30, 28, 3, fill=1, stroke=0)
         canvas.setFillColor(MUTED)
-        canvas.setFont("UI", 7.2)
-        canvas.drawString(MARGIN + 36, HEIGHT - 30, "KERN TASVIRLARI  /  DEEP LEARNING")
+        canvas.setFont("Body", 7.5)
+        canvas.drawString(MARGIN, HEIGHT - 30, "Kern tasvirida yoriqlarni segmentatsiya qilish")
+        canvas.drawRightString(WIDTH - MARGIN, HEIGHT - 30, "Deep Learning")
         canvas.setStrokeColor(LINE)
+        canvas.setLineWidth(0.35)
+        canvas.line(MARGIN, HEIGHT - 37, WIDTH - MARGIN, HEIGHT - 37)
         canvas.line(MARGIN, 33, WIDTH - MARGIN, 33)
-        canvas.setFont("UI", 7.4)
+        canvas.setFont("Body", 7.4)
         canvas.drawString(MARGIN, 21, "4-topshiriq  ·  261-23  ·  11-variant")
         canvas.drawRightString(WIDTH - MARGIN, 21, str(doc.page))
         if args.draft:
-            canvas.setFillColor(GOLD)
-            canvas.drawRightString(WIDTH - MARGIN, HEIGHT - 30, "DRAFT — yakuniy natijalar kutilmoqda")
+            canvas.drawCentredString(WIDTH / 2, 21, "DRAFT")
         canvas.restoreState()
 
     def cover_background(canvas, doc):
         canvas.saveState()
-        canvas.setFillColor(NAVY)
-        canvas.rect(0, 427, WIDTH, HEIGHT - 427, fill=1, stroke=0)
-        canvas.setStrokeColor(colors.HexColor("#254C65"))
-        canvas.setLineWidth(1)
-        canvas.circle(WIDTH + 35, HEIGHT - 150, 155, fill=0, stroke=1)
-        canvas.circle(WIDTH + 35, HEIGHT - 150, 195, fill=0, stroke=1)
-        # Embed the original official PNG unchanged, with its square aspect ratio.
-        canvas.setFillColor(colors.white)
-        canvas.roundRect(MARGIN - 4, HEIGHT - 147, 90, 90, 6, fill=1, stroke=0)
-        canvas.drawImage(str(logo_path), MARGIN, HEIGHT - 143, width=82, height=82,
-                         mask="auto", preserveAspectRatio=True)
-        institution = p("Muhammad al-Xorazmiy nomidagi<br/>Toshkent axborot texnologiyalari<br/>universiteti",
-                        "coverinstitution", raw=True)
-        institution.wrapOn(canvas, CONTENT - 105, 60)
-        institution.drawOn(canvas, MARGIN + 105, HEIGHT - 124)
-        canvas.setFillColor(colors.HexColor("#87D8CE"))
-        canvas.setFont("UI", 8)
-        canvas.drawString(MARGIN + 105, HEIGHT - 139, "tuit.uz · rasmiy universitet logotipi")
-        canvas.linkURL(logo_source["source_page"],
-                       (MARGIN + 105, HEIGHT - 142, MARGIN + 247, HEIGHT - 131),
-                       relative=0, thickness=0)
-        canvas.setFillColor(MUTED)
-        canvas.setFont("UI", 8)
-        canvas.drawString(MARGIN, 33, "14-dekabr 2026  ·  O‘quv-tadqiqot loyihasi")
-        canvas.drawRightString(WIDTH - MARGIN, 33, "DRAFT" if args.draft else "HISOBOT")
+        canvas.setFillColor(INK)
+        canvas.setFont("Body", 10)
+        canvas.drawCentredString(WIDTH / 2, 43, "Toshkent — 2026")
+        if args.draft:
+            canvas.setFont("BodyBold", 8)
+            canvas.drawCentredString(WIDTH / 2, 27, "DRAFT")
         canvas.restoreState()
 
     filename = args.output or OUT / ("Kern_yoriqlari_11_variant_DRAFT.pdf" if args.draft else "Kern_yoriqlari_11_variant_hisobot.pdf")
@@ -333,18 +299,36 @@ def main():
                           PageTemplate(id="body", frames=[frame], onPage=header)])
 
     # 1. Cover.
-    story += [Spacer(1, 110), p("DEEP LEARNING  /  4-TOPSHIRIQ", "covereyebrow"),
-              p("Kern tasvirida<br/>yoriqlarni<br/>segmentatsiya qilish", "coverwhite", raw=True),
-              p("Ikki neyron tarmoqni bir xil ma’lumotlarda<br/>o‘qitish, baholash va amaliy prototip", "coversub", raw=True),
-              Spacer(1, 24)]
-    story.append(table([["LOYIHA REKVIZITLARI", ""],
-                        ["Bajardi", info["student"]], ["Guruh", info["group"]],
-                        ["Tekshirdi", info["reviewer"]], ["Fan", info["course"]],
-                        ["Variant", str(info["variant"]) + " — binar segmentatsiya"]], [0.25, 0.75]))
+    story += [Spacer(1, 18),
+              p("MUHAMMAD AL-XORAZMIY NOMIDAGI<br/>TOSHKENT AXBOROT TEXNOLOGIYALARI<br/>UNIVERSITETI",
+                "coverinstitution", raw=True), Spacer(1, 14)]
+    # Keep the exact supplied low-resolution artwork at its native approximate
+    # 96-DPI physical size; no enlargement, redraw or enhancement is applied.
+    logo = Image(str(logo_path), width=logo_source["dimensions"][0] * 0.75,
+                 height=logo_source["dimensions"][1] * 0.75)
+    logo.hAlign = "CENTER"
+    story += [logo, Spacer(1, 30),
+              p(f"{info['course']} fanidan", "coverassignment"),
+              p("4-TOPSHIRIQ<br/>INDIVIDUAL LOYIHA ISHI", "coverassignment", raw=True),
+              Spacer(1, 16),
+              p("Kern tasvirida yoriqlarni<br/>segmentatsiya qilish", "covertitle", raw=True),
+              p(f"{info['variant']}-variant", "coversub"),
+              p("Ikki neyron tarmoqni bir xil ma’lumotlarda<br/>o‘qitish, baholash va amaliy prototip",
+                "coversub", raw=True), Spacer(1, 28)]
+    details = Table([[[p(f"**Bajardi:** {info['student']}", "coverdetails"),
+                       p(f"**Guruh:** {info['group']}", "coverdetails"),
+                       p(f"**Tekshirdi:** {info['reviewer']}", "coverdetails")]]],
+                    colWidths=[290], hAlign="RIGHT")
+    details.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0),
+                                 ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                                 ("TOPPADDING", (0, 0), (-1, -1), 0),
+                                 ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+    story.append(details)
     if info.get("demo_url"):
-        story += [Spacer(1, 18), demo_box(info["demo_url"])]
-    story += [Spacer(1, 14), p("355 ta haqiqiy kern tasviri va muallif maskalari. "
-                              "245 / 52 / 53 asosiy bo‘linma hamda 5 ta oldindan ajratilgan yangi misol.", "small"),
+        story += [Spacer(1, 24), demo_box(info["demo_url"])]
+    story += [Spacer(1, 8), p("355 ta haqiqiy kern tasviri va muallif maskalari.<br/>"
+                             "245 / 52 / 53 asosiy bo‘linma hamda 5 ta oldindan ajratilgan yangi misol.",
+                             "covernote", raw=True),
               NextPageTemplate("body")]
 
     # 2. Contents and concise outcome.
@@ -485,7 +469,7 @@ def main():
                            "qoldiq ulanish bilan, skip ulanishlar esa attention darvozalari bilan boyitilgan. "
                            "Darvoza dekoder konteksti va encoder xususiyatidan og‘irlik chiqarib, skip xususiyatini ko‘paytiradi. "
                            "[M02](https://arxiv.org/abs/1804.03999), [M03](https://arxiv.org/abs/1512.03385)", "small"))
-        story.extend(figure(f"artifacts/figures/{key}_architecture.png",
+        story.extend(figure(f"report/assets/formal/{key}_architecture.png",
                             f"{2 + idx}-rasm. {a['name']} — haqiqiy models.py implementatsiyasidan qurilgan diagramma.", max_height=315))
         story.append(table([["Bosqich", "Tensor o‘lchami (B, C, H, W)"],
             ["RGB kirish → encoder 1", "(B, 3, 256, 256) → (B, 12, 256, 256)"],
@@ -517,11 +501,11 @@ def main():
         p("p = sigmoid(z), y ∈ {0,1}; N — batchdagi tasvirlar, M — har bir tasvirdagi piksellar. "
           "w faqat train maskalaridan hisoblanadi.", "small"),
         p("w = min(N<sub>manfiy,train</sub> / N<sub>yoriq,train</sub>, 20)<br/>"
-          "L<sub>BCE</sub> = −(1/NM) Σ<sub>n,i</sub> [w y<sub>ni</sub> log p<sub>ni</sub> + "
-          "(1−y<sub>ni</sub>) log(1−p<sub>ni</sub>)]<br/>"
+          'L<sub>BCE</sub> = <font name="Code">−</font>(1/NM) Σ<sub>n,i</sub> [w y<sub>ni</sub> log p<sub>ni</sub> + '
+          '(1<font name="Code">−</font>y<sub>ni</sub>) log(1<font name="Code">−</font>p<sub>ni</sub>)]<br/>'
           "D<sub>soft,n</sub> = (2 Σ<sub>i</sub> p<sub>ni</sub>y<sub>ni</sub> + 1) / "
           "(Σ<sub>i</sub> p<sub>ni</sub> + Σ<sub>i</sub> y<sub>ni</sub> + 1)<br/>"
-          "L = 0.5 L<sub>BCE</sub> + 0.5 [1 − (1/N) Σ<sub>n</sub> D<sub>soft,n</sub>]", "formula", raw=True)]
+          'L = 0.5 L<sub>BCE</sub> + 0.5 [1 <font name="Code">−</font> (1/N) Σ<sub>n</sub> D<sub>soft,n</sub>]', "formula", raw=True)]
     train_record = trained.get("model_a")
     if train_record:
         px = train_record["train_pixel_statistics"]
@@ -537,7 +521,7 @@ def main():
 
     # 12. Curves and actual logged interpretation.
     section("10  O‘qitish va validation dinamikasi")
-    story.extend(figure("artifacts/figures/learning_curves.png",
+    story.extend(figure("report/assets/formal/learning_curves.png",
                         "4-rasm. Saqlangan CSV loglaridan olingan haqiqiy train/validation loss hamda validation Dice/IoU. "
                         "Test bo‘linmasi ushbu egri chiziqlarga kiritilmagan.", max_height=360))
     curve_rows = [["Model", "Best epoch", "Best val Dice", "Oxirgi val Dice", "Train loss: avval → oxiri"]]
@@ -764,7 +748,7 @@ def main():
             url = source.get("url") or "Qidiruv iborasi; bibliografik URL yo‘q."
             block = [p("<b>" + escape(head) + "</b>", "source", raw=True), p(note, "source")]
             if source.get("url"):
-                block.append(p(f'<link href="{escape(url)}" color="#087F77">{escape(url)}</link>', "url", raw=True))
+                block.append(p(f'<link href="{escape(url)}" color="#000000">{escape(url)}</link>', "url", raw=True))
             else:
                 block.append(p(url, "url"))
             story.append(KeepTogether(block))

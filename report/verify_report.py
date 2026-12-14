@@ -20,6 +20,7 @@ with fitz.open(PDF) as doc:
     full = "\n".join(texts)
     assert 15 <= len(doc) <= 22, f"Unexpected page count: {len(doc)}"
     assert "DRAFT" not in full and "Hisoblanmagan" not in full, "Unfinished values in final PDF"
+    assert "\x00" not in full, "Unsupported glyph rendered as NUL in final PDF"
     assert len(doc.get_toc()) == 20, "Expected twenty linked report sections"
     sources = [f"S{i:02d}" for i in range(1, 17)] + [f"M{i:02d}" for i in range(1, 5)]
     assert all(f"[{source}]" in full for source in sources), "Missing source audit entry"
@@ -37,7 +38,9 @@ inputs = [
     "artifacts/metrics/model_selection.json", "artifacts/metrics/onnx_parity.json",
     "research/sources.json", "research/literature_review_uz.md", "src/corefracture/models.py",
     "report/build_report.py", "report/error_analysis_notes.json", "report/demo_screenshot.png", "report/demo_screenshot.jpg",
-    "report/assets/tatu_official.png", "report/assets/tatu_logo_source.json",
+    "report/assets/newlogotype.webp", "report/assets/tatu_logo_source.json",
+    "report/assets/formal/learning_curves.png", "report/assets/formal/model_a_architecture.png",
+    "report/assets/formal/model_b_architecture.png",
 ]
 manifest = {
     "pdf": str(PDF.relative_to(ROOT)), "pdf_sha256": digest(PDF),

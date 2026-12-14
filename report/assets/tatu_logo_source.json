@@ -1,14 +1,14 @@
 {
   "institution": "Muhammad al-Xorazmiy nomidagi Toshkent axborot texnologiyalari universiteti",
-  "source_page": "https://tuit.uz/",
-  "asset_url": "https://static.tuit.uz/uploads/1/W73eM8T-hn5cLRoa_rQWKshn3eUutXvm.png",
-  "source_location": "Official tuit.uz website footer image, alt=TUIT",
-  "retrieved_date": "2026-12-14",
+  "source_kind": "user-provided attachment",
+  "uploaded_filename": "newlogotype.webp",
+  "local_asset": "report/assets/newlogotype.webp",
   "dimensions": [
-    1999,
-    1999
+    43,
+    43
   ],
-  "sha256": "65c6e3ae330fe5dfe1dfc4b69444cbd19770371615eb6a87d8f598524c5a7ec9",
-  "modification": "None; original PNG bytes, displayed at proportional dimensions in the PDF.",
-  "rights": "University identity mark; original project MIT license does not apply to this third-party logo."
+  "mode": "RGBA",
+  "sha256": "1ddbf7d3d4ad4c51bf1f28db57d344873e7edba97c849e6194af804427f66fde",
+  "modification": "None; exact original WebP bytes copied from the attachment. Artwork is displayed proportionally at its native approximate 96-DPI physical size, without upscaling or enhancement.",
+  "rights": "University identity mark supplied by the user; the project MIT license does not apply to this third-party logo."
 }
